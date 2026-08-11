@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://cx7v1qc13as2g"]
+
+[ext_resource type="PackedScene" uid="uid://cl7shh0hhw21m" path="res://raw_models/outside_gridmap.glb" id="1_c2jt4"]
+
+[node name="outside_gridmap" unique_id=1974530017 instance=ExtResource("1_c2jt4")]
