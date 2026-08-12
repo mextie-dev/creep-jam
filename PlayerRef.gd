@@ -1,3 +1,4 @@
 extends Node
 
-var player = preload("res://player.tscn")
+
+@export var player: CharacterBody3D

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c2ty5uvwnup2m"]
+
+[ext_resource type="PackedScene" uid="uid://dds1m8frwigal" path="res://raw_models/compass.glb" id="1_q2aoq"]
+[ext_resource type="Texture2D" uid="uid://h4bkt6en3yaw" path="res://assets/line.png" id="2_3wsvf"]
+[ext_resource type="Script" uid="uid://bur4r10n4w7kv" path="res://assets/models/compass.gd" id="2_f7lek"]
+
+[node name="compass2" unique_id=1123179977 instance=ExtResource("1_q2aoq")]
+script = ExtResource("2_f7lek")
+
+[node name="CompassLine" type="Sprite3D" parent="." index="2" unique_id=1100496045]
+transform = Transform3D(-1.1352469e-07, 0, -0.9999992, 0, 2.2559395, 0, 2.5971422, 0, -4.3711353e-08, -0.053874925, 0.032000408, 0.014734972)
+texture = ExtResource("2_3wsvf")

@@ -1,0 +1,437 @@
+[gd_scene format=3 uid="uid://dme7vat5k2jdd"]
+
+[ext_resource type="Script" uid="uid://4c6cws6ku06a" path="res://pause_menu.gd" id="1_d3xb4"]
+[ext_resource type="PackedScene" uid="uid://cl1bvkdjlvkm6" path="res://assets/models/rectangle_box.tscn" id="1_p81d2"]
+[ext_resource type="PackedScene" uid="uid://c66n3dbppqtes" path="res://assets/models/quest_box.tscn" id="2_2nc7s"]
+[ext_resource type="PackedScene" uid="uid://b6ojbr3hjpw4f" path="res://assets/models/inventory_slot.tscn" id="3_d3xb4"]
+[ext_resource type="Texture2D" uid="uid://bayse033cty8u" path="res://assets/models/Screenshot 2026-08-11 at 19.43.08.png" id="4_mxa3g"]
+[ext_resource type="PackedScene" uid="uid://c2ty5uvwnup2m" path="res://assets/models/compass.tscn" id="5_2nc7s"]
+
+[sub_resource type="Animation" id="Animation_d3xb4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewportContainer/SubViewport/Boxes/quest_box2:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.805907, -0.26222533, -1.6747622)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/Boxes/rectangle_box2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.8033707, 0.83068544, -1.676391)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SubViewportContainer/SubViewport/Boxes/rectangle_box2:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -1.5707964, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SubViewportContainer/SubViewport/Boxes/quest_box2:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -1.5707964, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SubViewportContainer/SubViewport/Boxes/inventory_slot2:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.15702307, -0.75860035, -1.6699028)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("SubViewportContainer/SubViewport/Boxes/inventory_slot4:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1.2086924, -0.75860035, -1.6699028)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("SubViewportContainer/SubViewport/Boxes/inventory_slot3:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.68171203, -0.75860035, -1.6699028)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("SubViewportContainer/SubViewport/Boxes/inventory_slot2:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -1.5707964, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("SubViewportContainer/SubViewport/Boxes/inventory_slot4:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -1.5707964, 0)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("SubViewportContainer/SubViewport/Boxes/inventory_slot3:rotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -1.5707964, 0)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("SubViewportContainer/SubViewport/Boxes/compass2:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1.2445583, 0.69591284, -2.0378094)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("SubViewportContainer/SubViewport/Boxes/compass2:rotation")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.26847097, 1.3375175, -0.33117804)]
+}
+
+[sub_resource type="Animation" id="Animation_mxa3g"]
+resource_name = "move_in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewportContainer/SubViewport/Boxes/quest_box2:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-2.9845567, -0.26222533, -2.212088), Vector3(-0.805907, -0.26222533, -1.6747622)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/Boxes/rectangle_box2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-2.96466, 0.83068544, -1.676391), Vector3(-0.8033707, 0.83068544, -1.676391)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SubViewportContainer/SubViewport/Boxes/rectangle_box2:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SubViewportContainer/SubViewport/Boxes/quest_box2:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 1.2239803, 0), Vector3(0, -1.5707964, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SubViewportContainer/SubViewport/Boxes/inventory_slot2:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.43333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.15702307, -2.5417528, -1.6699028), Vector3(0.15702307, -0.75860035, -1.6699028)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("SubViewportContainer/SubViewport/Boxes/inventory_slot4:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.73333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(1.2086924, -2.6204073, -1.6699028), Vector3(1.2086924, -0.75860035, -1.6699028)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("SubViewportContainer/SubViewport/Boxes/inventory_slot3:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.96666664),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.68171203, -2.5305493, -1.6699028), Vector3(0.68171203, -0.75860035, -1.6699028)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("SubViewportContainer/SubViewport/Boxes/inventory_slot2:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -1.5707964, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("SubViewportContainer/SubViewport/Boxes/inventory_slot4:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -1.5707964, 0)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("SubViewportContainer/SubViewport/Boxes/inventory_slot3:rotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -1.5707964, 0)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("SubViewportContainer/SubViewport/Boxes/compass2:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(3.9373026, 23.150322, -44.33203), Vector3(1.2445583, 0.69591284, -2.0378094)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("SubViewportContainer/SubViewport/Boxes/compass2:rotation")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.58, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.26847106, -2.0285215, -0.33117807), Vector3(-0.26578662, 0.08529599, 2.7760303), Vector3(0.26847097, 1.3375175, -0.33117804)]
+}
+tracks/12/type = "method"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("SubViewportContainer/SubViewport/Boxes/compass2")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 0.06666667),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"hide"
+}, {
+"args": [],
+"method": &"show"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e8sti"]
+_data = {
+&"RESET": SubResource("Animation_d3xb4"),
+&"move_in": SubResource("Animation_mxa3g")
+}
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=815292494]
+script = ExtResource("1_d3xb4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2532195]
+libraries/ = SubResource("AnimationLibrary_e8sti")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=527817088]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=811670088]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(320, 240)
+render_target_update_mode = 4
+
+[node name="Boxes" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=1882565833]
+
+[node name="compass2" parent="SubViewportContainer/SubViewport/Boxes" unique_id=1123179977 instance=ExtResource("5_2nc7s")]
+transform = Transform3D(0.13469285, 0.31921512, 0.9380616, -0.31350937, 0.91178393, -0.2652575, -0.9399839, -0.25836277, 0.22288775, 1.2445583, 0.69591284, -2.0378094)
+
+[node name="rectangle_box2" parent="SubViewportContainer/SubViewport/Boxes" unique_id=733582292 instance=ExtResource("1_p81d2")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.8033707, 0.83068544, -1.676391)
+
+[node name="quest_box2" parent="SubViewportContainer/SubViewport/Boxes" unique_id=853013164 instance=ExtResource("2_2nc7s")]
+transform = Transform3D(-4.371138e-08, 0, -0.9999998, 0, 1, 0, 0.9999998, 0, -4.371138e-08, -0.805907, -0.26222533, -1.6747622)
+
+[node name="inventory_slot2" parent="SubViewportContainer/SubViewport/Boxes" unique_id=628257683 instance=ExtResource("3_d3xb4")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.15702307, -0.75860035, -1.6699028)
+
+[node name="inventory_slot3" parent="SubViewportContainer/SubViewport/Boxes" unique_id=1229542467 instance=ExtResource("3_d3xb4")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.68171203, -0.75860035, -1.6699028)
+
+[node name="inventory_slot4" parent="SubViewportContainer/SubViewport/Boxes" unique_id=1580170245 instance=ExtResource("3_d3xb4")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.2086924, -0.75860035, -1.6699028)
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport" unique_id=73404266]
+
+[node name="InventoryUI" type="Control" parent="." unique_id=503485941]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BASE" type="Sprite2D" parent="InventoryUI" unique_id=429049293]
+visible = false
+position = Vector2(161, 119.99999)
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("4_mxa3g")
+
+[node name="Slot1" type="Control" parent="InventoryUI" unique_id=199180193]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="InventoryUI/Slot1" unique_id=756935252]
+layout_mode = 0
+offset_left = 158.0
+offset_top = 178.0
+offset_right = 198.0
+offset_bottom = 218.0
+
+[node name="Slot2" type="Control" parent="InventoryUI" unique_id=867580816]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="InventoryUI/Slot2" unique_id=2083473434]
+layout_mode = 0
+offset_left = 211.0
+offset_top = 178.0
+offset_right = 251.0
+offset_bottom = 218.0
+
+[node name="Slot3" type="Control" parent="InventoryUI" unique_id=597065191]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="InventoryUI/Slot3" unique_id=1921312540]
+layout_mode = 0
+offset_left = 266.0
+offset_top = 178.0
+offset_right = 306.0
+offset_bottom = 218.0
+
+[node name="QuestDescription" type="Label" parent="InventoryUI" unique_id=448861476]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 83.0
+offset_right = 118.0
+offset_bottom = 212.0
+text = "This is what it looks like to have a quest."
+autowrap_mode = 3
+
+[node name="CurrentObjective" type="Label" parent="InventoryUI" unique_id=439562448]
+layout_mode = 0
+offset_left = 37.0
+offset_top = 7.0
+offset_right = 120.0
+offset_bottom = 56.0
+text = "Current Objective"
+autowrap_mode = 3

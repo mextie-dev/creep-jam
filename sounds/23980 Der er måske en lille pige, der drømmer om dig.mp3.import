@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://x34utbctha4x"
+path="res://.godot/imported/23980 Der er måske en lille pige, der drømmer om dig.mp3-f781f50be6ee358714e6f2f3552a9263.mp3str"
+
+[deps]
+
+source_file="res://sounds/23980 Der er måske en lille pige, der drømmer om dig.mp3"
+dest_files=["res://.godot/imported/23980 Der er måske en lille pige, der drømmer om dig.mp3-f781f50be6ee358714e6f2f3552a9263.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
