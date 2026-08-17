@@ -53,8 +53,9 @@ func _input(event):
 	if Input.is_action_just_pressed("interact"):
 		if !in_inventory:
 			var c_hitting = interact_cast.get_collider()
-			pickup_item(c_hitting)
 			if c_hitting:
+				pickup_item(c_hitting)
+				
 				if c_hitting.is_in_group("door"):
 					c_hitting = c_hitting.get_parent()
 					c_hitting.open()
@@ -94,6 +95,9 @@ func _physics_process(delta: float) -> void:
 
 func pickup_item(collider):
 	if collider.is_in_group("item"):
+		print("hits")
 		collider = collider.get_parent()
 		if inventory.check_space():
+			print("hits2")
 			inventory.add_item(collider.data)
+			collider.queue_free()

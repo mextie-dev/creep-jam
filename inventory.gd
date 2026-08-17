@@ -1,13 +1,17 @@
 class_name Inventory
 extends Resource
 
-var items := []
+var items := [null, null, null]
 
 func add_item(item):
-	for i in items:
+	#print("hits add item")
+	for i in items.size():
 		if items[i] == null:
+			#print ("current item null")
 			items[i] = item
-			print(items[i.item_name])
+			print (items)
+			return
+	return
 	
 
 func remove_item(item):
@@ -22,6 +26,6 @@ func find_item(item):
 	return ("not found")
 
 func check_space() -> bool:
-	if items.size() == 3:
+	if items.size() == 4:
 		return false
 	else: return true
