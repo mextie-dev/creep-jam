@@ -8,6 +8,13 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x55pu"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hpoqo"]
+cull_mode = 2
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x55pu"]
+material = SubResource("StandardMaterial3D_hpoqo")
+
 [node name="Player" type="CharacterBody3D" unique_id=609015622]
 script = ExtResource("1_4flbx")
 speed = 3.5
@@ -18,6 +25,15 @@ shape = SubResource("CapsuleShape3D_x55pu")
 
 [node name="Head" type="Node3D" parent="." unique_id=1723126423]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Blackout" type="MeshInstance3D" parent="Head" unique_id=1061892935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.013301492, -0.8753176)
+visible = false
+mesh = SubResource("BoxMesh_x55pu")
+
+[node name="InteractCast" type="RayCast3D" parent="Head" unique_id=124256538]
+target_position = Vector3(0, 0, -2)
+collide_with_areas = true
 
 [node name="PauseMenu" parent="Head" unique_id=2084351715 instance=ExtResource("2_onrkg")]
 

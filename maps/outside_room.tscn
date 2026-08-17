@@ -3,6 +3,8 @@
 [ext_resource type="MeshLibrary" uid="uid://bbxvwb2dwu71y" path="res://maps/tilesets/outside_gridmap.tres" id="1_igwmj"]
 [ext_resource type="Script" uid="uid://cecw6yego3yn7" path="res://maps/outside_room.gd" id="1_x3ulg"]
 [ext_resource type="PackedScene" uid="uid://bl1csbw7pw3ib" path="res://player.tscn" id="2_7ek71"]
+[ext_resource type="PackedScene" uid="uid://dx6k4h06r8ohs" path="res://assets/door.tscn" id="4_x3ulg"]
+[ext_resource type="PackedScene" uid="uid://bg2frsglu1sor" path="res://assets/models/water.tscn" id="5_i4b26"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_igwmj"]
 sky_top_color = Color(1, 1, 1, 1)
@@ -19,6 +21,7 @@ sky = SubResource("Sky_7ek71")
 fog_mode = 1
 fog_light_color = Color(1, 1, 1, 1)
 fog_density = 1.0
+fog_height = 4.0
 fog_depth_curve = 2.6390135
 fog_depth_begin = 5.0
 fog_depth_end = 16.0
@@ -134,11 +137,442 @@ mesh_library = ExtResource("1_igwmj")
 cell_size = Vector3(4, 4, 4)
 cell_center_y = false
 data = {
-"cells": PackedInt32Array(65535, 65535, 1, 0, 65535, 1, 0, 0, 1, 65535, 0, 1, 0, 65534, 1, 65535, 65534, 1, 65535, 65533, 1, 0, 65533, 1, 0, 65532, 1, 65535, 65532, 1, 1, 0, 1, 1, 65535, 1, 1, 65534, 1, 1, 65533, 1, 1, 65532, 1, 65534, 65532, 1, 65534, 65533, 1, 65534, 65534, 1, 65534, 65535, 1, 65534, 0, 1, 65534, 4, 1, 65534, 3, 1, 65534, 2, 1, 65534, 1, 1, 65535, 4, 1, 65535, 3, 1, 65535, 2, 1, 65535, 1, 1, 0, 4, 1, 0, 3, 1, 0, 2, 1, 0, 1, 1, 1, 4, 1, 1, 1, 1, 65533, 4, 1, 65533, 3, 1, 65532, 3, 1, 65532, 2, 1, 65533, 2, 1, 65533, 1, 1, 65532, 1, 1, 65532, 0, 1, 65533, 0, 1, 65533, 65535, 1, 65532, 65535, 1, 65532, 65534, 1, 65533, 65534, 1, 65533, 65533, 1, 65532, 65533, 1, 65532, 65532, 1, 65533, 65532, 1, 2, 65532, 1, 3, 65532, 1, 3, 65533, 1, 2, 65533, 1, 2, 65534, 1, 3, 65534, 1, 3, 65535, 1, 2, 0, 1, 2, 65535, 1, 3, 0, 1, 3, 1, 1, 2, 1, 1, 3, 2, 1, 3, 3, 1, 2, 4, 1, 3, 4, 1, 1, 2, 0, 2, 2, 0, 2, 3, 0, 1, 3, 0, 65534, 5, 655364, 65533, 6, 1, 65532, 7, 1, 65531, 7, 1, 65530, 7, 1, 65529, 6, 1, 65529, 5, 1, 65530, 4, 1, 65531, 3, 1048579, 65535, 6, 2, 65535, 5, 2, 0, 5, 2, 0, 6, 2, 0, 7, 2, 65535, 7, 2, 65535, 8, 2, 0, 8, 2, 65535, 9, 2, 0, 9, 2, 0, 10, 2, 65535, 10, 2, 1, 5, 1441796, 2, 5, 655363, 3, 5, 655363, 4, 4, 1441795, 4, 3, 1441795, 4, 2, 1441795, 4, 1, 1441795, 4, 0, 1441795, 4, 65535, 1441795, 4, 65534, 1441795, 4, 65533, 1441795, 4, 65532, 1441795, 3, 65531, 3, 2, 65531, 3, 1, 65531, 3, 0, 65531, 3, 65535, 65531, 3, 65534, 65531, 3, 65533, 65531, 3, 65532, 65531, 3, 65531, 65532, 1048579, 65531, 65533, 1048579, 65531, 65534, 1048579, 65531, 65535, 1048579, 65531, 0, 1048579, 65531, 1, 1048579, 65531, 2, 1048579, 65531, 4, 1048579, 65531, 5, 1048579, 65533, 5, 655363, 65532, 5, 655363, 65534, 6, 1048579, 65534, 7, 1048579, 65534, 9, 1048579, 65534, 8, 1048579, 65534, 10, 1048580, 1, 6, 1441795, 1, 7, 1441795, 1, 8, 1441795, 1, 9, 1441795, 1, 10, 4, 65532, 4, 655361, 2, 10, 4, 3, 11, 4, 65533, 10, 3, 65532, 11, 1048580, 65532, 12, 1048579, 65532, 13, 1048579, 65532, 14, 1048579, 3, 12, 1441795, 3, 13, 1441795, 3, 14, 1441795, 3, 15, 1441795, 65532, 15, 1048579, 65534, 16, 655363, 65535, 16, 655363, 0, 16, 655363, 1, 16, 655363, 2, 15, 1441796, 65533, 15, 655364, 0, 13, 655362, 65535, 13, 655362, 65535, 12, 655362, 0, 12, 655362, 1, 11, 655362, 0, 11, 655362, 65535, 11, 655362, 65534, 11, 655362, 65533, 11, 655362, 65533, 12, 655362, 65534, 12, 655362, 65534, 13, 655362, 65533, 13, 655362, 65533, 14, 655362, 65534, 14, 655362, 65534, 15, 655362, 65535, 15, 655362, 65535, 14, 655362, 0, 14, 655362, 0, 15, 655362, 1, 15, 655362, 1, 14, 655362, 1, 13, 655362, 1, 12, 655362, 2, 12, 655362, 2, 11, 655362, 2, 13, 655362, 2, 14, 655362, 6, 11, 1048580, 6, 12, 1048579, 6, 13, 1048579, 6, 14, 1048579, 6, 15, 1048579, 7, 10, 3, 7, 11, 655362, 7, 12, 655362, 7, 13, 655362, 7, 14, 655362, 7, 15, 655364, 8, 8, 1048579, 8, 9, 1048579, 8, 10, 1048580, 8, 11, 655362, 8, 12, 655362, 8, 13, 655362, 8, 14, 655362, 8, 15, 655362, 8, 16, 655363, 9, 8, 2, 9, 9, 2, 9, 10, 2, 9, 11, 655362, 9, 12, 655362, 9, 13, 655362, 9, 14, 655362, 9, 15, 655362, 9, 16, 655363, 10, 8, 2, 10, 9, 2, 10, 10, 2, 10, 11, 655362, 10, 12, 655362, 10, 13, 655362, 10, 14, 655362, 10, 15, 655362, 10, 16, 655363, 11, 8, 1441795, 11, 9, 1441795, 11, 10, 4, 11, 11, 655362, 11, 12, 655362, 11, 13, 655362, 11, 14, 655362, 11, 15, 655362, 11, 16, 655363, 12, 10, 4, 12, 11, 655362, 12, 12, 655362, 12, 13, 655362, 12, 14, 655362, 12, 15, 1441796, 13, 11, 4, 13, 12, 1441795, 13, 13, 1441795, 13, 14, 1441795, 13, 15, 1441795, 9, 7, 3, 10, 7, 3)
+"cells": PackedInt32Array(65535, 65535, 1, 0, 65535, 1, 0, 0, 1, 65535, 0, 1, 0, 65534, 1, 65535, 65534, 1, 65535, 65533, 1, 0, 65533, 1, 0, 65532, 1, 65535, 65532, 1, 1, 0, 1, 1, 65535, 1, 1, 65534, 1, 1, 65533, 1, 1, 65532, 1, 65534, 65532, 1, 65534, 65533, 1, 65534, 65534, 1, 65534, 65535, 1, 65534, 0, 1, 65534, 4, 1, 65534, 3, 1, 65534, 2, 1, 65534, 1, 1, 65535, 4, 1, 65535, 3, 1, 65535, 2, 1, 65535, 1, 1, 0, 4, 1, 0, 3, 1, 0, 2, 1, 0, 1, 1, 1, 4, 1, 1, 1, 1, 65533, 4, 1, 65533, 3, 1, 65532, 3, 1, 65532, 2, 1, 65533, 2, 1, 65533, 1, 1, 65532, 1, 1, 65532, 0, 1, 65533, 0, 1, 65533, 65535, 1, 65532, 65535, 1, 65532, 65534, 1, 65533, 65534, 1, 65533, 65533, 1, 65532, 65533, 1, 65532, 65532, 1, 65533, 65532, 1, 2, 65532, 1, 3, 65532, 1, 3, 65533, 1, 2, 65533, 1, 2, 65534, 1, 3, 65534, 1, 3, 65535, 1, 2, 0, 1, 2, 65535, 1, 3, 0, 1, 3, 1, 1, 2, 1, 1, 3, 2, 1, 3, 3, 1, 2, 4, 1, 3, 4, 1, 1, 2, 0, 2, 2, 0, 2, 3, 0, 1, 3, 0, 65534, 5, 655364, 65533, 6, 1, 65532, 7, 1, 65531, 7, 1, 65530, 7, 1, 65529, 6, 1, 65529, 5, 1, 65530, 4, 1, 65531, 3, 1048579, 65535, 6, 2, 65535, 5, 2, 0, 5, 2, 0, 6, 2, 0, 7, 2, 65535, 7, 2, 65535, 8, 2, 0, 8, 2, 65535, 9, 2, 0, 9, 2, 0, 10, 2, 65535, 10, 2, 1, 5, 1441796, 2, 5, 655363, 3, 5, 655363, 4, 4, 1441795, 4, 3, 1441795, 4, 2, 1441795, 4, 1, 1441795, 4, 0, 1441795, 4, 65535, 1441795, 4, 65534, 1441795, 4, 65533, 1441795, 4, 65532, 1441795, 3, 65531, 3, 2, 65531, 3, 1, 65531, 3, 0, 65531, 3, 65535, 65531, 3, 65534, 65531, 3, 65533, 65531, 3, 65532, 65531, 3, 65531, 65532, 1048579, 65531, 65533, 1048579, 65531, 65534, 1048579, 65531, 65535, 1048579, 65531, 0, 1048579, 65531, 1, 1048579, 65531, 2, 1048579, 65531, 4, 1048579, 65531, 5, 1048579, 65533, 5, 655363, 65532, 5, 655363, 65534, 6, 1048579, 65534, 7, 1048579, 65534, 9, 1048579, 65534, 8, 1048579, 65534, 10, 1048580, 1, 6, 1441795, 1, 7, 1441795, 1, 8, 1441795, 1, 9, 1441795, 1, 10, 4, 65532, 4, 655361, 2, 10, 4, 3, 11, 4, 65533, 10, 3, 65532, 11, 1048580, 65532, 12, 1048579, 65532, 13, 1048579, 65532, 14, 1048579, 3, 12, 1441795, 3, 13, 1441795, 3, 14, 1441795, 3, 15, 1441795, 65532, 15, 1048579, 65534, 16, 655363, 65535, 16, 655363, 0, 16, 655363, 1, 16, 655363, 2, 15, 1441796, 65533, 15, 655364, 0, 13, 655362, 65535, 13, 655362, 65535, 12, 655362, 0, 12, 655362, 1, 11, 655362, 0, 11, 655362, 65535, 11, 655362, 65534, 11, 655362, 65533, 11, 655362, 65533, 12, 655362, 65534, 12, 655362, 65534, 13, 655362, 65533, 13, 655362, 65533, 14, 655362, 65534, 14, 655362, 65534, 15, 655362, 65535, 15, 655362, 65535, 14, 655362, 0, 14, 655362, 0, 15, 655362, 1, 15, 655362, 1, 14, 655362, 1, 13, 655362, 1, 12, 655362, 2, 12, 655362, 2, 11, 655362, 2, 13, 655362, 2, 14, 655362, 6, 11, 1048580, 6, 12, 1048579, 6, 13, 1048579, 6, 14, 1048579, 6, 15, 1048579, 7, 10, 3, 7, 11, 655362, 7, 12, 655362, 7, 13, 655362, 7, 14, 655362, 7, 15, 655364, 8, 8, 1048579, 8, 9, 1048579, 8, 10, 1048580, 8, 11, 655362, 8, 12, 655362, 8, 13, 655362, 8, 14, 655362, 8, 15, 655362, 8, 16, 655363, 9, 8, 2, 9, 9, 2, 9, 10, 2, 9, 11, 655362, 9, 12, 655362, 9, 13, 655362, 9, 14, 655362, 9, 15, 655362, 9, 16, 655363, 10, 8, 2, 10, 9, 2, 10, 10, 2, 10, 11, 655362, 10, 12, 655362, 10, 13, 655362, 10, 14, 655362, 10, 15, 655362, 10, 16, 655363, 11, 8, 1441795, 11, 9, 1441795, 11, 10, 4, 11, 11, 655362, 11, 12, 655362, 11, 13, 655362, 11, 14, 655362, 11, 15, 655362, 11, 16, 655363, 12, 10, 4, 12, 11, 655362, 12, 12, 655362, 12, 13, 655362, 12, 14, 655362, 12, 15, 1441796, 13, 11, 4, 13, 12, 1441795, 13, 13, 1441795, 13, 14, 1441795, 13, 15, 1441795, 9, 7, 3, 10, 7, 3, 13, 0, 1441799, 13, 65535, 1441799, 13, 65534, 1441798, 14, 65534, 655367, 15, 65534, 1048581, 15, 65533, 1441798, 15, 65535, 6, 16, 65533, 7, 16, 65535, 7, 17, 65535, 1048582, 17, 65533, 655366, 17, 65534, 1441797, 18, 65534, 655367, 19, 65534, 655367, 20, 65534, 655366, 20, 65535, 1048583, 20, 0, 1048583, 20, 1, 6, 22, 1, 655369, 23, 1, 7, 22, 0, 1441799, 22, 65535, 1441799, 22, 65534, 1441798, 23, 65534, 655367, 21, 2, 1441798, 21, 3, 1048582, 20, 3, 7, 19, 3, 7, 18, 3, 655369, 18, 2, 1048583, 18, 1, 655366, 18, 4, 1048583, 18, 5, 1048583, 17, 1, 655367, 17, 3, 7, 16, 3, 1441798, 16, 4, 1441799, 18, 6, 6, 19, 6, 7, 20, 6, 1048582, 20, 5, 1441798, 21, 5, 655367, 22, 5, 655365, 22, 6, 1048583, 23, 5, 1048582, 23, 4, 1441798, 24, 4, 5, 25, 4, 5, 24, 3, 1441798, 26, 4, 7, 27, 4, 1048582, 27, 3, 1048583, 27, 2, 655366, 26, 2, 6, 26, 1, 1441799, 26, 0, 1441799, 26, 65535, 655366, 25, 65535, 655367, 13, 1, 655365, 24, 65535, 1048581, 24, 65534, 1441797, 22, 2, 1048582, 16, 1, 1048581, 16, 5, 655365, 22, 7, 655365, 25, 3, 6, 21, 1, 655365, 24, 1, 655366, 24, 2, 1048583, 25, 22, 2, 25, 21, 2, 25, 20, 2, 25, 19, 2, 25, 18, 2, 26, 18, 1048579, 26, 17, 1048579, 26, 16, 1048579, 25, 16, 2, 25, 15, 655363, 26, 15, 655364, 26, 19, 1048579, 26, 20, 1048579, 26, 21, 1048579, 26, 22, 1048579, 26, 23, 1048579, 25, 23, 2, 24, 23, 2, 23, 23, 2, 22, 23, 2, 21, 23, 2, 20, 23, 2, 19, 23, 2, 18, 23, 2, 17, 23, 2, 16, 23, 1441795, 16, 22, 1441795, 16, 21, 1441795, 16, 20, 1441795, 17, 20, 2, 17, 19, 2, 16, 18, 1441795, 16, 17, 1441795, 16, 16, 1441795, 16, 15, 1441796, 16, 19, 1441795, 17, 15, 655363, 18, 15, 655363, 19, 15, 655363, 20, 15, 655363, 21, 15, 655363, 22, 15, 655363, 23, 15, 655363, 24, 15, 655363, 21, 18, 2, 17, 16, 2, 17, 17, 2, 17, 18, 2, 17, 21, 2, 17, 22, 2, 18, 16, 2, 18, 17, 2, 18, 18, 2, 18, 19, 2, 18, 20, 2, 18, 21, 2, 18, 22, 2, 19, 16, 2, 19, 17, 2, 19, 18, 2, 19, 19, 2, 19, 20, 2, 19, 21, 2, 19, 22, 2, 20, 16, 2, 20, 17, 2, 20, 18, 2, 20, 19, 2, 20, 20, 2, 20, 21, 2, 20, 22, 2, 21, 16, 2, 21, 17, 2, 21, 19, 2, 21, 20, 2, 21, 21, 2, 21, 22, 2, 22, 16, 2, 22, 17, 2, 22, 18, 2, 22, 19, 2, 22, 20, 2, 22, 21, 2, 22, 22, 2, 23, 16, 2, 23, 17, 2, 23, 18, 2, 23, 19, 2, 23, 20, 2, 23, 21, 2, 23, 22, 2, 24, 16, 2, 24, 17, 2, 24, 18, 2, 24, 19, 2, 24, 20, 2, 24, 21, 2, 24, 22, 2, 25, 17, 2, 16, 24, 1441795, 16, 25, 4, 17, 24, 2, 17, 25, 3, 18, 24, 2, 18, 25, 3, 19, 24, 2, 19, 25, 3, 20, 24, 2, 20, 25, 3, 21, 24, 2, 21, 25, 3, 22, 24, 2, 22, 25, 3, 23, 24, 2, 23, 25, 3, 24, 24, 2, 24, 25, 3, 25, 24, 2, 25, 25, 3, 26, 24, 1048579, 26, 25, 1048580, 33, 28, 1048587, 33, 29, 1048587, 33, 30, 1048587, 33, 31, 1048587, 34, 28, 1048587, 34, 29, 1048587, 34, 30, 1048587, 34, 31, 1048587, 35, 28, 1048587, 35, 29, 1048587, 35, 30, 1048587, 35, 31, 1048587, 36, 28, 1048587, 36, 29, 1048587, 36, 30, 1048587, 36, 31, 1048587, 37, 28, 1048587, 37, 29, 1048587, 37, 30, 1048587, 37, 31, 1048587, 38, 28, 1048587, 38, 29, 1048587, 38, 30, 1048587, 38, 31, 1048587, 39, 28, 1048587, 39, 29, 1048587, 39, 30, 1048587, 39, 31, 1048587)
 }
 
+[node name="Water" parent="GridMap" unique_id=1567041938 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 1, 62)
+
+[node name="Water2" parent="GridMap" unique_id=1887288431 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 1, 62)
+
+[node name="Water3" parent="GridMap" unique_id=670190415 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 1, 66)
+
+[node name="Water4" parent="GridMap" unique_id=1876347644 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 1, 66)
+
+[node name="Water5" parent="GridMap" unique_id=1446160566 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74, 1, 62)
+
+[node name="Water6" parent="GridMap" unique_id=1745345611 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 1, 62)
+
+[node name="Water7" parent="GridMap" unique_id=1280743728 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 1, 66)
+
+[node name="Water8" parent="GridMap" unique_id=1729556834 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74, 1, 66)
+
+[node name="Water9" parent="GridMap" unique_id=374437960 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74, 1, 70)
+
+[node name="Water10" parent="GridMap" unique_id=1133697198 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 1, 70)
+
+[node name="Water11" parent="GridMap" unique_id=1539614495 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 1, 74)
+
+[node name="Water12" parent="GridMap" unique_id=139720654 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74, 1, 74)
+
+[node name="Water13" parent="GridMap" unique_id=732532963 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 1, 70)
+
+[node name="Water14" parent="GridMap" unique_id=1550525663 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 1, 70)
+
+[node name="Water15" parent="GridMap" unique_id=1154229741 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 1, 74)
+
+[node name="Water16" parent="GridMap" unique_id=1226065105 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 1, 74)
+
+[node name="Water17" parent="GridMap" unique_id=696890957 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82, 1, 62)
+
+[node name="Water18" parent="GridMap" unique_id=1217574985 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86, 1, 62)
+
+[node name="Water19" parent="GridMap" unique_id=1468464509 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86, 1, 66)
+
+[node name="Water20" parent="GridMap" unique_id=403767579 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82, 1, 66)
+
+[node name="Water21" parent="GridMap" unique_id=1110618218 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 1, 62)
+
+[node name="Water22" parent="GridMap" unique_id=586428249 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94, 1, 62)
+
+[node name="Water23" parent="GridMap" unique_id=603949886 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94, 1, 66)
+
+[node name="Water24" parent="GridMap" unique_id=935175330 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 1, 66)
+
+[node name="Water25" parent="GridMap" unique_id=1631118247 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 1, 70)
+
+[node name="Water26" parent="GridMap" unique_id=963396019 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94, 1, 70)
+
+[node name="Water27" parent="GridMap" unique_id=1566709422 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94, 1, 74)
+
+[node name="Water28" parent="GridMap" unique_id=515184218 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 1, 74)
+
+[node name="Water29" parent="GridMap" unique_id=245157798 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82, 1, 70)
+
+[node name="Water30" parent="GridMap" unique_id=923725299 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86, 1, 70)
+
+[node name="Water31" parent="GridMap" unique_id=1726929102 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86, 1, 74)
+
+[node name="Water32" parent="GridMap" unique_id=1854126096 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82, 1, 74)
+
+[node name="Water33" parent="GridMap" unique_id=1496825640 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82, 1, 78)
+
+[node name="Water34" parent="GridMap" unique_id=1503974235 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86, 1, 78)
+
+[node name="Water35" parent="GridMap" unique_id=1045666558 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86, 1, 82)
+
+[node name="Water36" parent="GridMap" unique_id=769459199 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82, 1, 82)
+
+[node name="Water37" parent="GridMap" unique_id=40472922 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 1, 78)
+
+[node name="Water38" parent="GridMap" unique_id=1144752036 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94, 1, 78)
+
+[node name="Water39" parent="GridMap" unique_id=1057359010 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94, 1, 82)
+
+[node name="Water40" parent="GridMap" unique_id=1604704545 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 1, 82)
+
+[node name="Water41" parent="GridMap" unique_id=319092393 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 1, 86)
+
+[node name="Water42" parent="GridMap" unique_id=326023880 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94, 1, 86)
+
+[node name="Water43" parent="GridMap" unique_id=633643347 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94, 1, 90)
+
+[node name="Water44" parent="GridMap" unique_id=1969986373 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 1, 90)
+
+[node name="Water45" parent="GridMap" unique_id=1427495082 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82, 1, 86)
+
+[node name="Water46" parent="GridMap" unique_id=1430319673 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86, 1, 86)
+
+[node name="Water47" parent="GridMap" unique_id=993400753 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86, 1, 90)
+
+[node name="Water48" parent="GridMap" unique_id=905928095 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82, 1, 90)
+
+[node name="Water49" parent="GridMap" unique_id=1435281153 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 1, 78)
+
+[node name="Water50" parent="GridMap" unique_id=1698827253 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 1, 78)
+
+[node name="Water51" parent="GridMap" unique_id=1519907557 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 1, 82)
+
+[node name="Water52" parent="GridMap" unique_id=1944977362 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 1, 82)
+
+[node name="Water53" parent="GridMap" unique_id=1291428060 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74, 1, 78)
+
+[node name="Water54" parent="GridMap" unique_id=711434198 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 1, 78)
+
+[node name="Water55" parent="GridMap" unique_id=520149905 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 1, 82)
+
+[node name="Water56" parent="GridMap" unique_id=1333574313 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74, 1, 82)
+
+[node name="Water57" parent="GridMap" unique_id=321124957 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74, 1, 86)
+
+[node name="Water58" parent="GridMap" unique_id=634852740 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 1, 86)
+
+[node name="Water59" parent="GridMap" unique_id=988413965 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 1, 90)
+
+[node name="Water60" parent="GridMap" unique_id=68073298 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74, 1, 90)
+
+[node name="Water61" parent="GridMap" unique_id=2025467018 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 1, 86)
+
+[node name="Water62" parent="GridMap" unique_id=442330216 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 1, 86)
+
+[node name="Water63" parent="GridMap" unique_id=1453770544 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 1, 90)
+
+[node name="Water64" parent="GridMap" unique_id=149394592 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 1, 90)
+
+[node name="Water65" parent="GridMap" unique_id=785593308 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 1, 94)
+
+[node name="Water66" parent="GridMap" unique_id=156885245 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 1, 94)
+
+[node name="Water67" parent="GridMap" unique_id=2064666493 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 1, 98)
+
+[node name="Water68" parent="GridMap" unique_id=307921816 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 1, 98)
+
+[node name="Water69" parent="GridMap" unique_id=510763456 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74, 1, 94)
+
+[node name="Water70" parent="GridMap" unique_id=487949728 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 1, 94)
+
+[node name="Water71" parent="GridMap" unique_id=1858342036 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 1, 98)
+
+[node name="Water72" parent="GridMap" unique_id=278796252 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74, 1, 98)
+
+[node name="Water73" parent="GridMap" unique_id=899541075 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74, 1, 102)
+
+[node name="Water74" parent="GridMap" unique_id=71598946 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 1, 102)
+
+[node name="Water75" parent="GridMap" unique_id=1363246209 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 1, 106)
+
+[node name="Water76" parent="GridMap" unique_id=37661616 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74, 1, 106)
+
+[node name="Water77" parent="GridMap" unique_id=42201230 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 1, 102)
+
+[node name="Water78" parent="GridMap" unique_id=455889569 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 1, 102)
+
+[node name="Water79" parent="GridMap" unique_id=1331716067 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 1, 106)
+
+[node name="Water80" parent="GridMap" unique_id=62553661 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 1, 106)
+
+[node name="Water81" parent="GridMap" unique_id=526721564 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82, 1, 94)
+
+[node name="Water82" parent="GridMap" unique_id=612163516 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86, 1, 94)
+
+[node name="Water83" parent="GridMap" unique_id=1685846944 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86, 1, 98)
+
+[node name="Water84" parent="GridMap" unique_id=415973491 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82, 1, 98)
+
+[node name="Water85" parent="GridMap" unique_id=1159278597 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 1, 94)
+
+[node name="Water86" parent="GridMap" unique_id=1183562008 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94, 1, 94)
+
+[node name="Water87" parent="GridMap" unique_id=1160397060 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94, 1, 98)
+
+[node name="Water88" parent="GridMap" unique_id=220303521 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 1, 98)
+
+[node name="Water89" parent="GridMap" unique_id=135887994 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 1, 102)
+
+[node name="Water90" parent="GridMap" unique_id=1626648814 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94, 1, 102)
+
+[node name="Water91" parent="GridMap" unique_id=1263254286 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94, 1, 106)
+
+[node name="Water92" parent="GridMap" unique_id=1251114750 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 1, 106)
+
+[node name="Water93" parent="GridMap" unique_id=720946550 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82, 1, 102)
+
+[node name="Water94" parent="GridMap" unique_id=1790947036 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86, 1, 102)
+
+[node name="Water95" parent="GridMap" unique_id=1707952759 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86, 1, 106)
+
+[node name="Water96" parent="GridMap" unique_id=1942968445 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82, 1, 106)
+
+[node name="Water97" parent="GridMap" unique_id=777981051 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98, 1, 94)
+
+[node name="Water98" parent="GridMap" unique_id=934314607 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 102, 1, 94)
+
+[node name="Water99" parent="GridMap" unique_id=981346838 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 102, 1, 98)
+
+[node name="Water100" parent="GridMap" unique_id=811275428 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98, 1, 98)
+
+[node name="Water101" parent="GridMap" unique_id=938566705 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 106, 1, 94)
+
+[node name="Water102" parent="GridMap" unique_id=315902524 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110, 1, 94)
+
+[node name="Water103" parent="GridMap" unique_id=1906349988 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110, 1, 98)
+
+[node name="Water104" parent="GridMap" unique_id=1000842753 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 106, 1, 98)
+
+[node name="Water105" parent="GridMap" unique_id=1139266933 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 106, 1, 102)
+
+[node name="Water106" parent="GridMap" unique_id=605344624 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110, 1, 102)
+
+[node name="Water107" parent="GridMap" unique_id=1817145980 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110, 1, 106)
+
+[node name="Water108" parent="GridMap" unique_id=1864970270 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 106, 1, 106)
+
+[node name="Water109" parent="GridMap" unique_id=1865151702 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98, 1, 102)
+
+[node name="Water110" parent="GridMap" unique_id=1458116011 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 102, 1, 102)
+
+[node name="Water111" parent="GridMap" unique_id=1954114251 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 102, 1, 106)
+
+[node name="Water112" parent="GridMap" unique_id=1146594794 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98, 1, 106)
+
+[node name="Water113" parent="GridMap" unique_id=746579655 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98, 1, 78)
+
+[node name="Water114" parent="GridMap" unique_id=1054873619 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 102, 1, 78)
+
+[node name="Water115" parent="GridMap" unique_id=1288280569 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 102, 1, 82)
+
+[node name="Water116" parent="GridMap" unique_id=792271255 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98, 1, 82)
+
+[node name="Water117" parent="GridMap" unique_id=1708286374 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 106, 1, 78)
+
+[node name="Water118" parent="GridMap" unique_id=1680599731 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110, 1, 78)
+
+[node name="Water119" parent="GridMap" unique_id=223637688 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110, 1, 82)
+
+[node name="Water120" parent="GridMap" unique_id=175172210 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 106, 1, 82)
+
+[node name="Water121" parent="GridMap" unique_id=1210370299 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 106, 1, 86)
+
+[node name="Water122" parent="GridMap" unique_id=296664345 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110, 1, 86)
+
+[node name="Water123" parent="GridMap" unique_id=1226306091 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110, 1, 90)
+
+[node name="Water124" parent="GridMap" unique_id=804793632 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 106, 1, 90)
+
+[node name="Water125" parent="GridMap" unique_id=1520351743 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98, 1, 86)
+
+[node name="Water126" parent="GridMap" unique_id=1479402379 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 102, 1, 86)
+
+[node name="Water127" parent="GridMap" unique_id=2115854526 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 102, 1, 90)
+
+[node name="Water128" parent="GridMap" unique_id=1301124262 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98, 1, 90)
+
+[node name="Water129" parent="GridMap" unique_id=1142048507 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98, 1, 62)
+
+[node name="Water130" parent="GridMap" unique_id=1881747049 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 102, 1, 62)
+
+[node name="Water131" parent="GridMap" unique_id=520061660 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 102, 1, 66)
+
+[node name="Water132" parent="GridMap" unique_id=455905915 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98, 1, 66)
+
+[node name="Water133" parent="GridMap" unique_id=517720201 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 106, 1, 62)
+
+[node name="Water134" parent="GridMap" unique_id=1702755863 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110, 1, 62)
+
+[node name="Water135" parent="GridMap" unique_id=825803430 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110, 1, 66)
+
+[node name="Water136" parent="GridMap" unique_id=627148538 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 106, 1, 66)
+
+[node name="Water137" parent="GridMap" unique_id=990124240 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 106, 1, 70)
+
+[node name="Water138" parent="GridMap" unique_id=412518920 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110, 1, 70)
+
+[node name="Water139" parent="GridMap" unique_id=425995951 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110, 1, 74)
+
+[node name="Water140" parent="GridMap" unique_id=1052205899 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 106, 1, 74)
+
+[node name="Water141" parent="GridMap" unique_id=1791505729 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98, 1, 70)
+
+[node name="Water142" parent="GridMap" unique_id=1039170813 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 102, 1, 70)
+
+[node name="Water143" parent="GridMap" unique_id=8522623 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 102, 1, 74)
+
+[node name="Water144" parent="GridMap" unique_id=1579096319 instance=ExtResource("5_i4b26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98, 1, 74)
+
 [node name="Player" parent="." unique_id=609015622 instance=ExtResource("2_7ek71")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05955553, 0, 0.07081938)
 step_interval = 0.6
 
 [node name="Collision" type="Node3D" parent="." unique_id=469436502]
@@ -321,7 +755,7 @@ mesh = SubResource("ArrayMesh_auco4")
 shape = SubResource("BoxShape3D_hkxk8")
 
 [node name="CSGBakedMeshInstance3D24" type="MeshInstance3D" parent="Collision" unique_id=866237957]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 40.83837, 2.5611706, 31.946854)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 40.83837, 2.5611706, 31.508846)
 mesh = SubResource("ArrayMesh_auco4")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Collision/CSGBakedMeshInstance3D24" unique_id=2128230125]
@@ -372,5 +806,24 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 54)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Triggers/MoveRoom" unique_id=358815776]
 shape = SubResource("BoxShape3D_x55pu")
+
+[node name="MazeDoor" parent="." unique_id=848333386 node_paths=PackedStringArray("location", "world_environment") instance=ExtResource("4_x3ulg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.84174, 0.045368433, 32.037937)
+location = NodePath("../Markers/MazeEntry")
+world_environment = NodePath("../WorldEnvironment")
+
+[node name="WaterDoor" parent="." unique_id=370825834 node_paths=PackedStringArray("location", "world_environment") instance=ExtResource("4_x3ulg")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 100.047775, 0.045368433, -1.974403)
+location = NodePath("../Markers/WaterEntry")
+color = Color(1, 1, 1, 1)
+world_environment = NodePath("../WorldEnvironment")
+
+[node name="Markers" type="Node3D" parent="." unique_id=1559783403]
+
+[node name="MazeEntry" type="Marker3D" parent="Markers" unique_id=1332143037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.99198, 0, 0.9543228)
+
+[node name="WaterEntry" type="Marker3D" parent="Markers" unique_id=868858256]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85.99198, 0, 70.95432)
 
 [connection signal="body_entered" from="Triggers/MoveRoom" to="." method="_on_move_room_body_entered"]

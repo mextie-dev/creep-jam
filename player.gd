@@ -8,6 +8,9 @@ extends CharacterBody3D
 
 @onready var foot_step_cast: RayCast3D = $FootStepCast
 @onready var footstep_manager: FootstepManager = $FootstepManager
+@onready var blackout: MeshInstance3D = $Head/Blackout
+
+@onready var interact_cast: RayCast3D = $Head/InteractCast
 
 @export var step_interval: float = 0.4
 var step_timer := 0.0
@@ -29,9 +32,9 @@ func _input(event):
 	if !in_inventory:
 		if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			rotation_degrees.y -= event.relative.x * mouse_sensitivity
-			head.rotation_degrees.x -= event.relative.y * mouse_sensitivity
+			#head.rotation_degrees.x -= event.relative.y * mouse_sensitivity
 			# clamp vertical rotation
-			head.rotation_degrees.x = clamp(head.rotation_degrees.x, -90, 90)
+			#head.rotation_degrees.x = clamp(head.rotation_degrees.x, -90, 90)
 	
 	if Input.is_action_just_pressed("inventory"):
 		pause_menu.show()
@@ -43,6 +46,21 @@ func _input(event):
 			pause_menu.open_inv()
 			in_inventory = true
 		print (in_inventory)
+	
+	if Input.is_action_just_pressed("interact"):
+		if !in_inventory:
+			var c_hitting = interact_cast.get_collider()
+			if c_hitting:
+				if c_hitting.is_in_group("door"):
+					c_hitting = c_hitting.get_parent()
+					c_hitting.open()
+
+func change_room(door):
+	pass
+	
+
+func do_blackout():
+	blackout.visible = !blackout.visible
 
 
 func _physics_process(delta: float) -> void:

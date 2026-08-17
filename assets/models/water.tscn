@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bg2frsglu1sor"]
+
+[ext_resource type="Shader" uid="uid://dcc0qlu4b88ym" path="res://assets/models/water.gdshader" id="1_rfbj6"]
+[ext_resource type="Texture2D" uid="uid://b5c8xfhu75obq" path="res://assets/N64 Texture Pack A/Water.png" id="2_qfufx"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_hpoqo"]
+size = Vector2(4, 4)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a6sq1"]
+render_priority = 0
+shader = ExtResource("1_rfbj6")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/water_texture1 = ExtResource("2_qfufx")
+shader_parameter/water_texture2 = ExtResource("2_qfufx")
+shader_parameter/scroll_speed1 = Vector2(0.05, 0)
+shader_parameter/scroll_speed2 = Vector2(-0.03, 0.13)
+shader_parameter/blend_factor = 0.5
+shader_parameter/scale1 = Vector2(1, 1)
+shader_parameter/scale2 = Vector2(1, 1)
+shader_parameter/wave_strength = 0.13
+shader_parameter/wave_scale = 0.2
+shader_parameter/pixelation_level = 2000
+shader_parameter/FoamSize = 0.18
+shader_parameter/WaterOpacity = 0.7
+shader_parameter/FoamGlowIntensity = 0.21
+
+[node name="Water" type="Node3D" unique_id=1567041938]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=508770462]
+mesh = SubResource("PlaneMesh_hpoqo")
+surface_material_override/0 = SubResource("ShaderMaterial_a6sq1")
