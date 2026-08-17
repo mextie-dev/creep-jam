@@ -1,10 +1,15 @@
 [gd_scene format=3 uid="uid://bl1csbw7pw3ib"]
 
 [ext_resource type="Script" uid="uid://fj517v0ejvvl" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://xc13pj5lbaka" path="res://inventory.gd" id="2_2hs0m"]
 [ext_resource type="PackedScene" uid="uid://dme7vat5k2jdd" path="res://pause_menu.tscn" id="2_onrkg"]
 [ext_resource type="Script" uid="uid://pdp558ptdse2" path="res://footstep_manager.gd" id="3_i3pqv"]
 [ext_resource type="AudioStream" uid="uid://bex4tdk4r1nrq" path="res://sounds/grass_3.wav" id="4_hqtel"]
 [ext_resource type="AudioStream" uid="uid://n4f5abpvojwh" path="res://sounds/wood_2.wav" id="5_sweqy"]
+
+[sub_resource type="Resource" id="Resource_sweqy"]
+script = ExtResource("2_2hs0m")
+metadata/_custom_type_script = "uid://xc13pj5lbaka"
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x55pu"]
 
@@ -18,6 +23,7 @@ material = SubResource("StandardMaterial3D_hpoqo")
 [node name="Player" type="CharacterBody3D" unique_id=609015622]
 script = ExtResource("1_4flbx")
 speed = 3.5
+inventory = SubResource("Resource_sweqy")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1046896186]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

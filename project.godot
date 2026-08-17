@@ -99,6 +99,7 @@ enabled=PackedStringArray("res://addons/vertex_studio/plugin.cfg")
 [global_group]
 
 door="doors"
+item=""
 
 [input]
 

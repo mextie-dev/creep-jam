@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://bl1csbw7pw3ib" path="res://player.tscn" id="2_7ek71"]
 [ext_resource type="PackedScene" uid="uid://dx6k4h06r8ohs" path="res://assets/door.tscn" id="4_x3ulg"]
 [ext_resource type="PackedScene" uid="uid://bg2frsglu1sor" path="res://assets/models/water.tscn" id="5_i4b26"]
+[ext_resource type="PackedScene" uid="uid://b1lpels6j7a56" path="res://items/item.tscn" id="6_5o06j"]
+[ext_resource type="Resource" uid="uid://vxw80mc8gbij" path="res://items/green_key.tres" id="7_qo58v"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_igwmj"]
 sky_top_color = Color(1, 1, 1, 1)
@@ -825,5 +827,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.99198, 0, 0.9543228)
 
 [node name="WaterEntry" type="Marker3D" parent="Markers" unique_id=868858256]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85.99198, 0, 70.95432)
+
+[node name="Item" parent="." unique_id=803119088 instance=ExtResource("6_5o06j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4097085, -4.7683716e-07, -3.95848)
+data = ExtResource("7_qo58v")
 
 [connection signal="body_entered" from="Triggers/MoveRoom" to="." method="_on_move_room_body_entered"]

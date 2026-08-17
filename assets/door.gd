@@ -10,6 +10,8 @@ extends Node3D
 @export var location : Marker3D
 @export var music : AudioStream
 @export var color : Color
+@export var locked := false
+@export var key_id : String
 
 @export var world_environment : WorldEnvironment
 

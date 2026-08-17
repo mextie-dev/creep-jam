@@ -13,6 +13,9 @@ extends CharacterBody3D
 @onready var interact_cast: RayCast3D = $Head/InteractCast
 
 @export var step_interval: float = 0.4
+
+@export var inventory : Inventory
+
 var step_timer := 0.0
 
 var in_inventory := false
@@ -50,6 +53,7 @@ func _input(event):
 	if Input.is_action_just_pressed("interact"):
 		if !in_inventory:
 			var c_hitting = interact_cast.get_collider()
+			pickup_item(c_hitting)
 			if c_hitting:
 				if c_hitting.is_in_group("door"):
 					c_hitting = c_hitting.get_parent()
@@ -87,3 +91,9 @@ func _physics_process(delta: float) -> void:
 
 	if !in_inventory:
 		move_and_slide()
+
+func pickup_item(collider):
+	if collider.is_in_group("item"):
+		collider = collider.get_parent()
+		if inventory.check_space():
+			inventory.add_item(collider.data)
