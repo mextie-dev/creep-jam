@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bvtu6juu13rag"]
+
+[ext_resource type="PackedScene" uid="uid://2fg3egmos2pn" path="res://assets/book_red_01.glb" id="1_p887d"]
+[ext_resource type="Texture2D" uid="uid://dwn8qc3lajgb3" path="res://assets/book_red_01.png" id="2_328q8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m1v6x"]
+albedo_texture = ExtResource("2_328q8")
+
+[node name="book_red_01" unique_id=1828069374 instance=ExtResource("1_p887d")]
+
+[node name="Book_Red_1" parent="." index="0" unique_id=1266318714]
+surface_material_override/0 = SubResource("StandardMaterial3D_m1v6x")

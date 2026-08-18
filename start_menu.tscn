@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://ckv5iundqgd2e"]
+
+[ext_resource type="Theme" uid="uid://bc6e3kftayb03" path="res://new_theme.tres" id="1_jwbto"]
+[ext_resource type="Script" uid="uid://ck2jdi6mehtou" path="res://start_menu.gd" id="1_vpdu5"]
+[ext_resource type="FontFile" uid="uid://dfqbqtmghn8cq" path="res://PlayfairDisplay-Italic-VariableFont_wght.ttf" id="3_v2mkm"]
+[ext_resource type="AudioStream" uid="uid://csepl5pcw2jhu" path="res://sounds/ClickUIButton.wav" id="4_ctwoq"]
+[ext_resource type="AudioStream" uid="uid://dupivt4y22eng" path="res://sounds/ClickStartButton.wav" id="5_ppfnh"]
+[ext_resource type="AudioStream" uid="uid://bylp8sosyyvsh" path="res://sounds/MouseOverUIButton.wav" id="6_ppfnh"]
+
+[node name="StartMenu" type="Control" unique_id=626587683]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vpdu5")
+
+[node name="Somnipine" type="Label" parent="." unique_id=1358271314]
+layout_mode = 0
+offset_left = 9.0
+offset_right = 197.0
+offset_bottom = 56.0
+theme = ExtResource("1_jwbto")
+theme_override_constants/outline_size = 8
+text = "Somnipine"
+
+[node name="IR" type="Label" parent="." unique_id=267342513]
+layout_mode = 0
+offset_left = 204.0
+offset_top = -20.0
+offset_right = 305.0
+offset_bottom = 115.0
+theme = ExtResource("1_jwbto")
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 100
+text = "IR"
+
+[node name="Main" type="Control" parent="." unique_id=633703673]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="StartButton" type="Button" parent="Main" unique_id=196899681]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 96.0
+offset_right = 138.0
+offset_bottom = 127.0
+theme_override_fonts/font = ExtResource("3_v2mkm")
+text = "Start"
+
+[node name="OptionsButton" type="Button" parent="Main" unique_id=233256676]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 133.0
+offset_right = 138.0
+offset_bottom = 164.0
+theme_override_fonts/font = ExtResource("3_v2mkm")
+text = "Options"
+
+[node name="QuitButton" type="Button" parent="Main" unique_id=514705870]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 171.0
+offset_right = 138.0
+offset_bottom = 202.0
+theme_override_fonts/font = ExtResource("3_v2mkm")
+text = "Quit"
+
+[node name="Options" type="Control" parent="." unique_id=487219210]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MouseSens" type="Label" parent="Options" unique_id=174148484]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 86.0
+offset_right = 216.0
+offset_bottom = 142.0
+theme = ExtResource("1_jwbto")
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 13
+text = "Mouse Sensitivity"
+
+[node name="AudioVol" type="Label" parent="Options" unique_id=1260243959]
+layout_mode = 0
+offset_left = 126.0
+offset_top = 163.0
+offset_right = 314.0
+offset_bottom = 219.0
+theme = ExtResource("1_jwbto")
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 13
+text = "Audio Volume"
+
+[node name="MouseSensSlider" type="HSlider" parent="Options" unique_id=1512179194]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 108.0
+offset_right = 160.0
+offset_bottom = 124.0
+max_value = 1.0
+step = 0.1
+
+[node name="AudioVolSlider" type="HSlider" parent="Options" unique_id=441983073]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 184.0
+offset_right = 256.0
+offset_bottom = 200.0
+max_value = 1.0
+step = 0.1
+
+[node name="BackButton" type="Button" parent="Options" unique_id=1696998305]
+layout_mode = 0
+offset_left = 245.0
+offset_top = 123.0
+offset_right = 296.0
+offset_bottom = 154.0
+theme_override_fonts/font = ExtResource("3_v2mkm")
+text = "Back"
+
+[node name="PressSound" type="AudioStreamPlayer" parent="." unique_id=1104819519]
+stream = ExtResource("4_ctwoq")
+
+[node name="PressStart" type="AudioStreamPlayer" parent="." unique_id=340351531]
+stream = ExtResource("5_ppfnh")
+
+[node name="HoverSound" type="AudioStreamPlayer" parent="." unique_id=1699240874]
+stream = ExtResource("6_ppfnh")
+
+[connection signal="mouse_entered" from="Main/StartButton" to="." method="play_hover_sound"]
+[connection signal="pressed" from="Main/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="mouse_entered" from="Main/OptionsButton" to="." method="play_hover_sound"]
+[connection signal="pressed" from="Main/OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="mouse_entered" from="Main/QuitButton" to="." method="play_hover_sound"]
+[connection signal="pressed" from="Main/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="value_changed" from="Options/MouseSensSlider" to="." method="_on_mouse_sens_slider_value_changed"]
+[connection signal="drag_ended" from="Options/AudioVolSlider" to="." method="_on_audio_vol_slider_drag_ended"]
+[connection signal="value_changed" from="Options/AudioVolSlider" to="." method="_on_audio_vol_slider_value_changed"]
+[connection signal="mouse_entered" from="Options/BackButton" to="." method="play_hover_sound"]
+[connection signal="pressed" from="Options/BackButton" to="." method="_on_back_button_pressed"]

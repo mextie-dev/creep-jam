@@ -82,6 +82,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 PlayerRef="*uid://cagmdsntnml4u"
+Settings="*uid://c00idry6mim0h"
 
 [display]
 

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://d1741upcqelao"]
+
+[ext_resource type="PackedScene" uid="uid://xag2df1ttbeh" path="res://assets/table.glb" id="1_uufhl"]
+[ext_resource type="Texture2D" uid="uid://403dhico471c" path="res://assets/table.png" id="2_8cndq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5jds0"]
+resource_name = "Material.001"
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("2_8cndq")
+texture_filter = 5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uufhl"]
+size = Vector3(3, 3, 3)
+
+[node name="table" unique_id=766995061 instance=ExtResource("1_uufhl")]
+
+[node name="Cube" parent="." index="0" unique_id=1291163072]
+surface_material_override/0 = SubResource("StandardMaterial3D_5jds0")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube" index="0" unique_id=982061079]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube/StaticBody3D" index="0" unique_id=836762912]
+shape = SubResource("BoxShape3D_uufhl")

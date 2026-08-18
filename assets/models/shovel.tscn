@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://choljc2pjv5rb"]
+
+[ext_resource type="PackedScene" uid="uid://3fhr503ykri4" path="res://assets/shovel.glb" id="1_tbiex"]
+
+[node name="shovel" unique_id=226716840 instance=ExtResource("1_tbiex")]

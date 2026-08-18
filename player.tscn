@@ -6,10 +6,11 @@
 [ext_resource type="Script" uid="uid://pdp558ptdse2" path="res://footstep_manager.gd" id="3_i3pqv"]
 [ext_resource type="AudioStream" uid="uid://bex4tdk4r1nrq" path="res://sounds/grass_3.wav" id="4_hqtel"]
 [ext_resource type="AudioStream" uid="uid://n4f5abpvojwh" path="res://sounds/wood_2.wav" id="5_sweqy"]
-
-[sub_resource type="Resource" id="Resource_sweqy"]
-script = ExtResource("2_2hs0m")
-metadata/_custom_type_script = "uid://xc13pj5lbaka"
+[ext_resource type="AudioStream" uid="uid://st6nil2mbuda" path="res://sounds/door_close.wav" id="7_1jxqw"]
+[ext_resource type="AudioStream" uid="uid://cnjiyqeetnks5" path="res://sounds/WaterRoom2.mp3" id="8_b26j0"]
+[ext_resource type="AudioStream" uid="uid://chtps33sbdqnb" path="res://sounds/birds.ogg" id="8_dw050"]
+[ext_resource type="AudioStream" uid="uid://bw3tg4eg5nfvp" path="res://sounds/ClickUIButtonAlt.wav" id="8_n7ghd"]
+[ext_resource type="FontFile" uid="uid://dfqbqtmghn8cq" path="res://PlayfairDisplay-Italic-VariableFont_wght.ttf" id="11_nvl01"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x55pu"]
 
@@ -20,10 +21,47 @@ albedo_color = Color(0, 0, 0, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_x55pu"]
 material = SubResource("StandardMaterial3D_hpoqo")
 
-[node name="Player" type="CharacterBody3D" unique_id=609015622]
+[sub_resource type="Animation" id="Animation_ivps1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("OpenInvText:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_urp6f"]
+resource_name = "show_hints"
+length = 20.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("OpenInvText:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(8.233334, 12.053333, 16.633333, 19.803333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bwjto"]
+_data = {
+&"RESET": SubResource("Animation_ivps1"),
+&"show_hints": SubResource("Animation_urp6f")
+}
+
+[node name="Player" type="CharacterBody3D" unique_id=609015622 node_paths=PackedStringArray("inventory")]
 script = ExtResource("1_4flbx")
 speed = 3.5
-inventory = SubResource("Resource_sweqy")
+inventory = NodePath("Inventory")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1046896186]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -43,6 +81,15 @@ collide_with_areas = true
 
 [node name="PauseMenu" parent="Head" unique_id=2084351715 instance=ExtResource("2_onrkg")]
 
+[node name="SubViewportContainer" parent="Head/PauseMenu" index="1" unique_id=527817088]
+visible = true
+
+[node name="SubViewport" parent="Head/PauseMenu/SubViewportContainer" index="0" unique_id=811670088]
+render_target_update_mode = 4
+
+[node name="compass2" parent="Head/PauseMenu/SubViewportContainer/SubViewport/Boxes" parent_id_path=PackedInt32Array(2084351715, 1882565833) index="0" unique_id=1123179977]
+transform = Transform3D(0.13469285, 0.31921506, 0.9380616, -0.31350937, 0.9117838, -0.2652575, -0.9399839, -0.25836274, 0.22288775, 1.2445583, 0.69591284, -2.0378094)
+
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=948189250]
 fov = 55.0
 
@@ -61,3 +108,43 @@ audio_player = NodePath("AudioStreamPlayer")
 metadata/_custom_type_script = "uid://pdp558ptdse2"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="FootstepManager" unique_id=1047995118]
+volume_db = -6.84
+
+[node name="DoorClose" type="AudioStreamPlayer" parent="." unique_id=959274487]
+stream = ExtResource("7_1jxqw")
+
+[node name="ItemPickupSound" type="AudioStreamPlayer" parent="." unique_id=988549547]
+stream = ExtResource("8_n7ghd")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1916277298]
+stream = ExtResource("8_b26j0")
+autoplay = true
+parameters/looping = true
+
+[node name="Ambience" type="AudioStreamPlayer" parent="." unique_id=807979156]
+stream = ExtResource("8_dw050")
+autoplay = true
+parameters/looping = true
+
+[node name="Inventory" type="Node" parent="." unique_id=2074812782 node_paths=PackedStringArray("ui")]
+script = ExtResource("2_2hs0m")
+ui = NodePath("../Head/PauseMenu/InventoryUI")
+metadata/_custom_type_script = "uid://xc13pj5lbaka"
+
+[node name="OpenInvText" type="Label" parent="." unique_id=1104878591]
+modulate = Color(1, 1, 1, 0)
+offset_left = 88.0
+offset_top = 166.0
+offset_right = 242.0
+offset_bottom = 215.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("11_nvl01")
+text = "E to interact
+TAB to open inventory"
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1172889369]
+libraries/ = SubResource("AnimationLibrary_bwjto")
+
+[editable path="Head/PauseMenu"]

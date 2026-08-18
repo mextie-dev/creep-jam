@@ -9,6 +9,7 @@ extends Node3D
 @export var works := true
 @export var location : Marker3D
 @export var music : AudioStream
+@export var ambience : AudioStream
 @export var color : Color
 @export var locked := false
 @export var key_id : String
@@ -35,7 +36,9 @@ func close():
 		world_environment.environment.fog_height_density = -6
 	else:
 		world_environment.environment.fog_height_density = 0
-	close_door.play()
+	PlayerRef.player.music.stream = music
+	PlayerRef.player.ambience.stream = ambience
+	PlayerRef.player.door_close.play()
 	PlayerRef.player.global_position = location.global_position
 	PlayerRef.player.do_blackout()
 	animated_sprite_3d.frame = 0

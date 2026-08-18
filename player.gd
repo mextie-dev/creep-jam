@@ -16,17 +16,36 @@ extends CharacterBody3D
 
 @export var inventory : Inventory
 
+
+@onready var door_close: AudioStreamPlayer = $DoorClose
+@onready var item_pickup_sound: AudioStreamPlayer = $ItemPickupSound
+
+@onready var music: AudioStreamPlayer = $Music
+@onready var ambience: AudioStreamPlayer = $Ambience
+
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+
+var started := false
+
 var step_timer := 0.0
 
-var in_inventory := false
+var in_inventory := true
 
 func _ready():
 	PlayerRef.player = self
 	
 	
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	
 	
 	pause_menu.hide()
+	
+	
+
+func start():
+	started = true
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	in_inventory = false
+	animation_player.play("show_hints")
 
 func _input(event):
 	if event.is_action_pressed("ui_cancel"): 
@@ -66,9 +85,13 @@ func change_room(door):
 
 func do_blackout():
 	blackout.visible = !blackout.visible
+	music.playing = !music.playing
+	ambience.playing = !ambience.playing
 
 
 func _physics_process(delta: float) -> void:
+	mouse_sensitivity = Settings.mouse_sensitivity
+	
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
@@ -101,3 +124,4 @@ func pickup_item(collider):
 			print("hits2")
 			inventory.add_item(collider.data)
 			collider.queue_free()
+			item_pickup_sound.play()

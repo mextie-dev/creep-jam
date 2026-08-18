@@ -3,10 +3,20 @@
 [ext_resource type="MeshLibrary" uid="uid://bbxvwb2dwu71y" path="res://maps/tilesets/outside_gridmap.tres" id="1_igwmj"]
 [ext_resource type="Script" uid="uid://cecw6yego3yn7" path="res://maps/outside_room.gd" id="1_x3ulg"]
 [ext_resource type="PackedScene" uid="uid://bl1csbw7pw3ib" path="res://player.tscn" id="2_7ek71"]
+[ext_resource type="PackedScene" uid="uid://d1741upcqelao" path="res://assets/models/table.tscn" id="4_qhew5"]
 [ext_resource type="PackedScene" uid="uid://dx6k4h06r8ohs" path="res://assets/door.tscn" id="4_x3ulg"]
 [ext_resource type="PackedScene" uid="uid://bg2frsglu1sor" path="res://assets/models/water.tscn" id="5_i4b26"]
 [ext_resource type="PackedScene" uid="uid://b1lpels6j7a56" path="res://items/item.tscn" id="6_5o06j"]
+[ext_resource type="AudioStream" uid="uid://cxu3fvmb2ufwh" path="res://sounds/MazeRoom.mp3" id="6_cn3ks"]
+[ext_resource type="AudioStream" uid="uid://cmw0mh2lc3na2" path="res://sounds/WaterRoom.ogg" id="7_6k8aw"]
 [ext_resource type="Resource" uid="uid://vxw80mc8gbij" path="res://items/green_key.tres" id="7_qo58v"]
+[ext_resource type="AudioStream" uid="uid://c31nopjwdr2vk" path="res://sounds/waves.ogg" id="8_0pfdp"]
+[ext_resource type="PackedScene" uid="uid://ckv5iundqgd2e" path="res://start_menu.tscn" id="8_qo58v"]
+[ext_resource type="PackedScene" uid="uid://j36fhua36l7r" path="res://assets/models/tree_trunk.tscn" id="12_0pfdp"]
+[ext_resource type="PackedScene" uid="uid://choljc2pjv5rb" path="res://assets/models/shovel.tscn" id="13_wrutw"]
+[ext_resource type="PackedScene" uid="uid://djef5yfe884my" path="res://assets/models/book_yellow_01.tscn" id="14_qhew5"]
+[ext_resource type="PackedScene" uid="uid://bvtu6juu13rag" path="res://assets/models/book_red_01.tscn" id="15_mfdcn"]
+[ext_resource type="PackedScene" uid="uid://c6dl35mtdk8oe" path="res://assets/models/book_blue_07.tscn" id="16_qcr6t"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_igwmj"]
 sky_top_color = Color(1, 1, 1, 1)
@@ -25,8 +35,8 @@ fog_light_color = Color(1, 1, 1, 1)
 fog_density = 1.0
 fog_height = 4.0
 fog_depth_curve = 2.6390135
-fog_depth_begin = 5.0
-fog_depth_end = 16.0
+fog_depth_begin = 0.0
+fog_depth_end = 999.0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_igwmj"]
 _surfaces = [{
@@ -125,8 +135,186 @@ _surfaces = [{
 [sub_resource type="BoxShape3D" id="BoxShape3D_8hnkx"]
 size = Vector3(32.213623, 5.5477295, 1)
 
+[sub_resource type="ArrayMesh" id="ArrayMesh_qo58v"]
+_surfaces = [{
+"aabb": AABB(-0.5, -0.5, -0.5, 1, 1, 1),
+"attribute_data": PackedByteArray("AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/"),
+"format": 34359738391,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("AAAAvwAAAL8AAAA/AAAAvwAAAL8AAAC/AAAAvwAAAD8AAAC/AAAAPwAAAL8AAAC/AAAAvwAAAL8AAAC/AAAAvwAAAL8AAAA/AAAAvwAAAD8AAAC/AAAAvwAAAL8AAAC/AAAAPwAAAL8AAAC/AAAAvwAAAD8AAAC/AAAAvwAAAD8AAAA/AAAAvwAAAL8AAAA/AAAAvwAAAL8AAAA/AAAAvwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAvwAAAD8AAAA/AAAAvwAAAD8AAAC/AAAAvwAAAL8AAAA/AAAAPwAAAL8AAAA/AAAAPwAAAL8AAAC/AAAAPwAAAD8AAAA/AAAAPwAAAL8AAAA/AAAAvwAAAL8AAAA/AAAAPwAAAL8AAAC/AAAAPwAAAL8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAL8AAAC/AAAAPwAAAD8AAAC/AAAAvwAAAD8AAAC/AAAAvwAAAD8AAAC/AAAAPwAAAD8AAAC/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAC/AAAAPwAAAL8AAAC/AAD/f/9//n8AAP9//3/+fwAA/3//f/5//38AAP//AAD/fwAA//8AAP9/AAD//wAA/////wAA/z//////AAD/P/////8AAP8/AAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//////AAD/f/////8AAP9//////wAA/38AAP//AAD/fwAA//8AAP9/AAD//wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8/////f/9//n////9//3/+f////3//f/5//////wAA/z//////AAD/P/////8AAP8//3//////AAD/f/////8AAP9//////wAA////f/9//n////9//3/+f////3//f/5/")
+}]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_cn3ks"]
+data = PackedVector3Array(-0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_x55pu"]
 size = Vector3(10, 10, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qcr6t"]
+size = Vector3(10, 10, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_42dno"]
+size = Vector3(10, 10, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x3oge"]
+size = Vector3(11.195251, 2.2729492, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hpoqo"]
+size = Vector3(11.195251, 2.2729492, 1)
+
+[sub_resource type="Animation" id="Animation_qo58v"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WorldEnvironment:environment:fog_depth_end")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [999.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("StartMenu/Somnipine:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("StartMenu/IR:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("StartMenu/Main:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("StartMenu:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_5o06j"]
+resource_name = "opening_scene"
+length = 13.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WorldEnvironment:environment:fog_depth_end")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 7.866667, 9.566667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.1, 0.1, 16.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("StartMenu/Somnipine:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 4.44, 6.24),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("StartMenu/IR:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(6.24, 7.73, 9.55),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("StartMenu/Main:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(10.233334, 12.07),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_cn3ks"]
+resource_name = "start_game"
+length = 8.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("StartMenu:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("StartMenu")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(7.9333334),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qo58v"]
+_data = {
+&"RESET": SubResource("Animation_qo58v"),
+&"opening_scene": SubResource("Animation_5o06j"),
+&"start_game": SubResource("Animation_cn3ks")
+}
 
 [node name="outside_room" type="Node3D" unique_id=656622065]
 script = ExtResource("1_x3ulg")
@@ -139,7 +327,7 @@ mesh_library = ExtResource("1_igwmj")
 cell_size = Vector3(4, 4, 4)
 cell_center_y = false
 data = {
-"cells": PackedInt32Array(65535, 65535, 1, 0, 65535, 1, 0, 0, 1, 65535, 0, 1, 0, 65534, 1, 65535, 65534, 1, 65535, 65533, 1, 0, 65533, 1, 0, 65532, 1, 65535, 65532, 1, 1, 0, 1, 1, 65535, 1, 1, 65534, 1, 1, 65533, 1, 1, 65532, 1, 65534, 65532, 1, 65534, 65533, 1, 65534, 65534, 1, 65534, 65535, 1, 65534, 0, 1, 65534, 4, 1, 65534, 3, 1, 65534, 2, 1, 65534, 1, 1, 65535, 4, 1, 65535, 3, 1, 65535, 2, 1, 65535, 1, 1, 0, 4, 1, 0, 3, 1, 0, 2, 1, 0, 1, 1, 1, 4, 1, 1, 1, 1, 65533, 4, 1, 65533, 3, 1, 65532, 3, 1, 65532, 2, 1, 65533, 2, 1, 65533, 1, 1, 65532, 1, 1, 65532, 0, 1, 65533, 0, 1, 65533, 65535, 1, 65532, 65535, 1, 65532, 65534, 1, 65533, 65534, 1, 65533, 65533, 1, 65532, 65533, 1, 65532, 65532, 1, 65533, 65532, 1, 2, 65532, 1, 3, 65532, 1, 3, 65533, 1, 2, 65533, 1, 2, 65534, 1, 3, 65534, 1, 3, 65535, 1, 2, 0, 1, 2, 65535, 1, 3, 0, 1, 3, 1, 1, 2, 1, 1, 3, 2, 1, 3, 3, 1, 2, 4, 1, 3, 4, 1, 1, 2, 0, 2, 2, 0, 2, 3, 0, 1, 3, 0, 65534, 5, 655364, 65533, 6, 1, 65532, 7, 1, 65531, 7, 1, 65530, 7, 1, 65529, 6, 1, 65529, 5, 1, 65530, 4, 1, 65531, 3, 1048579, 65535, 6, 2, 65535, 5, 2, 0, 5, 2, 0, 6, 2, 0, 7, 2, 65535, 7, 2, 65535, 8, 2, 0, 8, 2, 65535, 9, 2, 0, 9, 2, 0, 10, 2, 65535, 10, 2, 1, 5, 1441796, 2, 5, 655363, 3, 5, 655363, 4, 4, 1441795, 4, 3, 1441795, 4, 2, 1441795, 4, 1, 1441795, 4, 0, 1441795, 4, 65535, 1441795, 4, 65534, 1441795, 4, 65533, 1441795, 4, 65532, 1441795, 3, 65531, 3, 2, 65531, 3, 1, 65531, 3, 0, 65531, 3, 65535, 65531, 3, 65534, 65531, 3, 65533, 65531, 3, 65532, 65531, 3, 65531, 65532, 1048579, 65531, 65533, 1048579, 65531, 65534, 1048579, 65531, 65535, 1048579, 65531, 0, 1048579, 65531, 1, 1048579, 65531, 2, 1048579, 65531, 4, 1048579, 65531, 5, 1048579, 65533, 5, 655363, 65532, 5, 655363, 65534, 6, 1048579, 65534, 7, 1048579, 65534, 9, 1048579, 65534, 8, 1048579, 65534, 10, 1048580, 1, 6, 1441795, 1, 7, 1441795, 1, 8, 1441795, 1, 9, 1441795, 1, 10, 4, 65532, 4, 655361, 2, 10, 4, 3, 11, 4, 65533, 10, 3, 65532, 11, 1048580, 65532, 12, 1048579, 65532, 13, 1048579, 65532, 14, 1048579, 3, 12, 1441795, 3, 13, 1441795, 3, 14, 1441795, 3, 15, 1441795, 65532, 15, 1048579, 65534, 16, 655363, 65535, 16, 655363, 0, 16, 655363, 1, 16, 655363, 2, 15, 1441796, 65533, 15, 655364, 0, 13, 655362, 65535, 13, 655362, 65535, 12, 655362, 0, 12, 655362, 1, 11, 655362, 0, 11, 655362, 65535, 11, 655362, 65534, 11, 655362, 65533, 11, 655362, 65533, 12, 655362, 65534, 12, 655362, 65534, 13, 655362, 65533, 13, 655362, 65533, 14, 655362, 65534, 14, 655362, 65534, 15, 655362, 65535, 15, 655362, 65535, 14, 655362, 0, 14, 655362, 0, 15, 655362, 1, 15, 655362, 1, 14, 655362, 1, 13, 655362, 1, 12, 655362, 2, 12, 655362, 2, 11, 655362, 2, 13, 655362, 2, 14, 655362, 6, 11, 1048580, 6, 12, 1048579, 6, 13, 1048579, 6, 14, 1048579, 6, 15, 1048579, 7, 10, 3, 7, 11, 655362, 7, 12, 655362, 7, 13, 655362, 7, 14, 655362, 7, 15, 655364, 8, 8, 1048579, 8, 9, 1048579, 8, 10, 1048580, 8, 11, 655362, 8, 12, 655362, 8, 13, 655362, 8, 14, 655362, 8, 15, 655362, 8, 16, 655363, 9, 8, 2, 9, 9, 2, 9, 10, 2, 9, 11, 655362, 9, 12, 655362, 9, 13, 655362, 9, 14, 655362, 9, 15, 655362, 9, 16, 655363, 10, 8, 2, 10, 9, 2, 10, 10, 2, 10, 11, 655362, 10, 12, 655362, 10, 13, 655362, 10, 14, 655362, 10, 15, 655362, 10, 16, 655363, 11, 8, 1441795, 11, 9, 1441795, 11, 10, 4, 11, 11, 655362, 11, 12, 655362, 11, 13, 655362, 11, 14, 655362, 11, 15, 655362, 11, 16, 655363, 12, 10, 4, 12, 11, 655362, 12, 12, 655362, 12, 13, 655362, 12, 14, 655362, 12, 15, 1441796, 13, 11, 4, 13, 12, 1441795, 13, 13, 1441795, 13, 14, 1441795, 13, 15, 1441795, 9, 7, 3, 10, 7, 3, 13, 0, 1441799, 13, 65535, 1441799, 13, 65534, 1441798, 14, 65534, 655367, 15, 65534, 1048581, 15, 65533, 1441798, 15, 65535, 6, 16, 65533, 7, 16, 65535, 7, 17, 65535, 1048582, 17, 65533, 655366, 17, 65534, 1441797, 18, 65534, 655367, 19, 65534, 655367, 20, 65534, 655366, 20, 65535, 1048583, 20, 0, 1048583, 20, 1, 6, 22, 1, 655369, 23, 1, 7, 22, 0, 1441799, 22, 65535, 1441799, 22, 65534, 1441798, 23, 65534, 655367, 21, 2, 1441798, 21, 3, 1048582, 20, 3, 7, 19, 3, 7, 18, 3, 655369, 18, 2, 1048583, 18, 1, 655366, 18, 4, 1048583, 18, 5, 1048583, 17, 1, 655367, 17, 3, 7, 16, 3, 1441798, 16, 4, 1441799, 18, 6, 6, 19, 6, 7, 20, 6, 1048582, 20, 5, 1441798, 21, 5, 655367, 22, 5, 655365, 22, 6, 1048583, 23, 5, 1048582, 23, 4, 1441798, 24, 4, 5, 25, 4, 5, 24, 3, 1441798, 26, 4, 7, 27, 4, 1048582, 27, 3, 1048583, 27, 2, 655366, 26, 2, 6, 26, 1, 1441799, 26, 0, 1441799, 26, 65535, 655366, 25, 65535, 655367, 13, 1, 655365, 24, 65535, 1048581, 24, 65534, 1441797, 22, 2, 1048582, 16, 1, 1048581, 16, 5, 655365, 22, 7, 655365, 25, 3, 6, 21, 1, 655365, 24, 1, 655366, 24, 2, 1048583, 25, 22, 2, 25, 21, 2, 25, 20, 2, 25, 19, 2, 25, 18, 2, 26, 18, 1048579, 26, 17, 1048579, 26, 16, 1048579, 25, 16, 2, 25, 15, 655363, 26, 15, 655364, 26, 19, 1048579, 26, 20, 1048579, 26, 21, 1048579, 26, 22, 1048579, 26, 23, 1048579, 25, 23, 2, 24, 23, 2, 23, 23, 2, 22, 23, 2, 21, 23, 2, 20, 23, 2, 19, 23, 2, 18, 23, 2, 17, 23, 2, 16, 23, 1441795, 16, 22, 1441795, 16, 21, 1441795, 16, 20, 1441795, 17, 20, 2, 17, 19, 2, 16, 18, 1441795, 16, 17, 1441795, 16, 16, 1441795, 16, 15, 1441796, 16, 19, 1441795, 17, 15, 655363, 18, 15, 655363, 19, 15, 655363, 20, 15, 655363, 21, 15, 655363, 22, 15, 655363, 23, 15, 655363, 24, 15, 655363, 21, 18, 2, 17, 16, 2, 17, 17, 2, 17, 18, 2, 17, 21, 2, 17, 22, 2, 18, 16, 2, 18, 17, 2, 18, 18, 2, 18, 19, 2, 18, 20, 2, 18, 21, 2, 18, 22, 2, 19, 16, 2, 19, 17, 2, 19, 18, 2, 19, 19, 2, 19, 20, 2, 19, 21, 2, 19, 22, 2, 20, 16, 2, 20, 17, 2, 20, 18, 2, 20, 19, 2, 20, 20, 2, 20, 21, 2, 20, 22, 2, 21, 16, 2, 21, 17, 2, 21, 19, 2, 21, 20, 2, 21, 21, 2, 21, 22, 2, 22, 16, 2, 22, 17, 2, 22, 18, 2, 22, 19, 2, 22, 20, 2, 22, 21, 2, 22, 22, 2, 23, 16, 2, 23, 17, 2, 23, 18, 2, 23, 19, 2, 23, 20, 2, 23, 21, 2, 23, 22, 2, 24, 16, 2, 24, 17, 2, 24, 18, 2, 24, 19, 2, 24, 20, 2, 24, 21, 2, 24, 22, 2, 25, 17, 2, 16, 24, 1441795, 16, 25, 4, 17, 24, 2, 17, 25, 3, 18, 24, 2, 18, 25, 3, 19, 24, 2, 19, 25, 3, 20, 24, 2, 20, 25, 3, 21, 24, 2, 21, 25, 3, 22, 24, 2, 22, 25, 3, 23, 24, 2, 23, 25, 3, 24, 24, 2, 24, 25, 3, 25, 24, 2, 25, 25, 3, 26, 24, 1048579, 26, 25, 1048580, 33, 28, 1048587, 33, 29, 1048587, 33, 30, 1048587, 33, 31, 1048587, 34, 28, 1048587, 34, 29, 1048587, 34, 30, 1048587, 34, 31, 1048587, 35, 28, 1048587, 35, 29, 1048587, 35, 30, 1048587, 35, 31, 1048587, 36, 28, 1048587, 36, 29, 1048587, 36, 30, 1048587, 36, 31, 1048587, 37, 28, 1048587, 37, 29, 1048587, 37, 30, 1048587, 37, 31, 1048587, 38, 28, 1048587, 38, 29, 1048587, 38, 30, 1048587, 38, 31, 1048587, 39, 28, 1048587, 39, 29, 1048587, 39, 30, 1048587, 39, 31, 1048587)
+"cells": PackedInt32Array(65535, 65535, 1, 0, 65535, 1, 0, 0, 1, 65535, 0, 1, 0, 65534, 1, 65535, 65534, 1, 65535, 65533, 1, 0, 65533, 1, 0, 65532, 1, 65535, 65532, 1, 1, 0, 1, 1, 65535, 1, 1, 65534, 1, 1, 65533, 1, 1, 65532, 1, 65534, 65532, 1, 65534, 65533, 1, 65534, 65534, 1, 65534, 65535, 1, 65534, 0, 1, 65534, 4, 1, 65534, 3, 1, 65534, 2, 1, 65534, 1, 1, 65535, 4, 1, 65535, 3, 1, 65535, 2, 1, 65535, 1, 1, 0, 4, 1, 0, 3, 1, 0, 2, 1, 0, 1, 1, 1, 4, 1, 1, 1, 1, 65533, 4, 1, 65533, 3, 1, 65532, 3, 1, 65532, 2, 1, 65533, 2, 1, 65533, 1, 1, 65532, 1, 1, 65532, 0, 1, 65533, 0, 1, 65533, 65535, 1, 65532, 65535, 1, 65532, 65534, 1, 65533, 65534, 1, 65533, 65533, 1, 65532, 65533, 1, 65532, 65532, 1, 65533, 65532, 1, 2, 65532, 1, 3, 65532, 1, 3, 65533, 1, 2, 65533, 1, 2, 65534, 1, 3, 65534, 1, 3, 65535, 1, 2, 0, 1, 2, 65535, 1, 3, 0, 1, 3, 1, 1, 2, 1, 1, 3, 2, 1, 3, 3, 1, 2, 4, 1, 3, 4, 1, 1, 2, 0, 2, 2, 0, 2, 3, 0, 1, 3, 0, 65534, 5, 655364, 65533, 6, 1, 65532, 7, 1, 65531, 7, 1, 65530, 7, 1, 65529, 6, 1, 65529, 5, 1, 65530, 4, 1, 65531, 3, 1048579, 65535, 6, 2, 65535, 5, 2, 0, 5, 2, 0, 6, 2, 0, 7, 2, 65535, 7, 2, 65535, 8, 2, 0, 8, 2, 65535, 9, 2, 0, 9, 2, 0, 10, 2, 65535, 10, 2, 1, 5, 1441796, 2, 5, 655363, 3, 5, 655363, 4, 4, 1441795, 4, 3, 1441795, 4, 2, 1441795, 4, 1, 1441795, 4, 0, 1441795, 4, 65535, 1441795, 4, 65534, 1441795, 4, 65533, 1441795, 4, 65532, 1441795, 3, 65531, 3, 2, 65531, 3, 1, 65531, 3, 0, 65531, 3, 65535, 65531, 3, 65534, 65531, 3, 65533, 65531, 3, 65532, 65531, 3, 65531, 65532, 1048579, 65531, 65533, 1048579, 65531, 65534, 1048579, 65531, 65535, 1048579, 65531, 0, 1048579, 65531, 1, 1048579, 65531, 2, 1048579, 65531, 4, 1048579, 65531, 5, 1048579, 65533, 5, 655363, 65532, 5, 655363, 65534, 6, 1048579, 65534, 7, 1048579, 65534, 9, 1048579, 65534, 8, 1048579, 65534, 10, 1048580, 1, 6, 1441795, 1, 7, 1441795, 1, 8, 1441795, 1, 9, 1441795, 1, 10, 4, 65532, 4, 655361, 2, 10, 4, 3, 11, 4, 65533, 10, 3, 65532, 11, 1048580, 65532, 12, 1048579, 65532, 13, 1048579, 65532, 14, 1048579, 3, 12, 1441795, 3, 13, 1441795, 3, 14, 1441795, 3, 15, 1441795, 65532, 15, 1048579, 65534, 16, 655363, 65535, 16, 655363, 0, 16, 655363, 1, 16, 655363, 2, 15, 1441796, 65533, 15, 655364, 0, 13, 655362, 65535, 13, 655362, 65535, 12, 655362, 0, 12, 655362, 1, 11, 655362, 0, 11, 655362, 65535, 11, 655362, 65534, 11, 655362, 65533, 11, 655362, 65533, 12, 655362, 65534, 12, 655362, 65534, 13, 655362, 65533, 13, 655362, 65533, 14, 655362, 65534, 14, 655362, 65534, 15, 655362, 65535, 15, 655362, 65535, 14, 655362, 0, 14, 655362, 0, 15, 655362, 1, 15, 655362, 1, 14, 655362, 1, 13, 655362, 1, 12, 655362, 2, 12, 655362, 2, 11, 655362, 2, 13, 655362, 2, 14, 655362, 6, 11, 1048580, 6, 12, 1048579, 6, 13, 1048579, 6, 14, 1048579, 6, 15, 1048579, 7, 10, 3, 7, 11, 655362, 7, 12, 655362, 7, 13, 655362, 7, 14, 655362, 7, 15, 655364, 8, 8, 1048579, 8, 9, 1048579, 8, 10, 1048580, 8, 11, 655362, 8, 12, 655362, 8, 13, 655362, 8, 14, 655362, 8, 15, 655362, 8, 16, 655363, 9, 8, 2, 9, 9, 2, 9, 10, 2, 9, 11, 655362, 9, 12, 655362, 9, 13, 655362, 9, 14, 655362, 9, 15, 655362, 9, 16, 655363, 10, 8, 2, 10, 9, 2, 10, 10, 2, 10, 11, 655362, 10, 12, 655362, 10, 13, 655362, 10, 14, 655362, 10, 15, 655362, 10, 16, 655363, 11, 8, 1441795, 11, 9, 1441795, 11, 10, 4, 11, 11, 655362, 11, 12, 655362, 11, 13, 655362, 11, 14, 655362, 11, 15, 655362, 11, 16, 655363, 12, 10, 4, 12, 11, 655362, 12, 12, 655362, 12, 13, 655362, 12, 14, 655362, 12, 15, 1441796, 13, 11, 4, 13, 12, 1441795, 13, 13, 1441795, 13, 14, 1441795, 13, 15, 1441795, 9, 7, 3, 10, 7, 3, 13, 0, 1441799, 13, 65535, 1441799, 13, 65534, 1441798, 14, 65534, 655367, 15, 65534, 1048581, 15, 65533, 1441798, 15, 65535, 6, 16, 65533, 7, 16, 65535, 7, 17, 65535, 1048582, 17, 65533, 655366, 17, 65534, 1441797, 18, 65534, 655367, 19, 65534, 655367, 20, 65534, 655366, 20, 65535, 1048583, 20, 0, 1048583, 20, 1, 6, 22, 1, 655369, 23, 1, 7, 22, 0, 1441799, 22, 65535, 1441799, 22, 65534, 1441798, 23, 65534, 655367, 21, 2, 1441798, 21, 3, 1048582, 20, 3, 7, 19, 3, 7, 18, 3, 655369, 18, 2, 1048583, 18, 1, 655366, 18, 4, 1048583, 18, 5, 1048583, 17, 1, 655367, 17, 3, 7, 16, 3, 1441798, 16, 4, 1441799, 18, 6, 6, 19, 6, 7, 20, 6, 1048582, 20, 5, 1441798, 21, 5, 655367, 22, 5, 655365, 22, 6, 1048583, 23, 5, 1048582, 23, 4, 1441798, 24, 4, 5, 25, 4, 5, 24, 3, 1441798, 26, 4, 7, 27, 4, 1048582, 27, 3, 1048583, 27, 2, 655366, 26, 2, 6, 26, 1, 1441799, 26, 0, 1441799, 26, 65535, 655366, 25, 65535, 655367, 13, 1, 655365, 24, 65535, 1048581, 24, 65534, 1441797, 22, 2, 1048582, 16, 1, 1048581, 16, 5, 655365, 22, 7, 655365, 25, 3, 6, 21, 1, 655365, 24, 1, 655366, 24, 2, 1048583, 25, 22, 2, 25, 21, 2, 25, 20, 2, 25, 19, 2, 25, 18, 2, 26, 18, 1048579, 26, 17, 1048579, 26, 16, 1048579, 25, 16, 2, 25, 15, 655363, 26, 15, 655364, 26, 19, 1048579, 26, 20, 1048579, 26, 21, 1048579, 26, 22, 1048579, 26, 23, 1048579, 25, 23, 2, 24, 23, 2, 23, 23, 2, 22, 23, 2, 21, 23, 2, 20, 23, 2, 19, 23, 2, 18, 23, 2, 17, 23, 2, 16, 23, 1441795, 16, 22, 1441795, 16, 21, 1441795, 16, 20, 1441795, 17, 20, 2, 17, 19, 2, 16, 18, 1441795, 16, 17, 1441795, 16, 16, 1441795, 16, 15, 1441796, 16, 19, 1441795, 17, 15, 655363, 18, 15, 655363, 19, 15, 655363, 20, 15, 655363, 21, 15, 655363, 22, 15, 655363, 23, 15, 655363, 24, 15, 655363, 21, 18, 2, 17, 16, 2, 17, 17, 2, 17, 18, 2, 17, 21, 2, 17, 22, 2, 18, 16, 2, 18, 17, 2, 18, 18, 2, 18, 19, 2, 18, 20, 2, 18, 21, 2, 18, 22, 2, 19, 16, 2, 19, 17, 2, 19, 18, 2, 19, 19, 2, 19, 20, 2, 19, 21, 2, 19, 22, 2, 20, 16, 2, 20, 17, 2, 20, 18, 2, 20, 19, 2, 20, 20, 2, 20, 21, 2, 20, 22, 2, 21, 16, 2, 21, 17, 2, 21, 19, 2, 21, 20, 2, 21, 21, 2, 21, 22, 2, 22, 16, 2, 22, 17, 2, 22, 18, 2, 22, 19, 2, 22, 20, 2, 22, 21, 2, 22, 22, 2, 23, 16, 2, 23, 17, 2, 23, 18, 2, 23, 19, 2, 23, 20, 2, 23, 21, 2, 23, 22, 2, 24, 16, 2, 24, 17, 2, 24, 18, 2, 24, 19, 2, 24, 20, 2, 24, 21, 2, 24, 22, 2, 25, 17, 2, 16, 24, 1441795, 16, 25, 4, 17, 24, 2, 17, 25, 3, 18, 24, 2, 18, 25, 3, 19, 24, 2, 19, 25, 3, 20, 24, 2, 20, 25, 3, 21, 24, 2, 21, 25, 3, 22, 24, 2, 22, 25, 3, 23, 24, 2, 23, 25, 3, 24, 24, 2, 24, 25, 3, 25, 24, 2, 25, 25, 3, 26, 24, 1048579, 26, 25, 1048580, 33, 28, 1048587, 33, 29, 1441805, 33, 30, 1441805, 33, 31, 1441807, 34, 28, 12, 34, 29, 1048587, 34, 30, 655372, 34, 31, 11, 35, 28, 12, 35, 29, 1048587, 35, 30, 655372, 35, 31, 655373, 36, 28, 1048589, 36, 29, 1048587, 36, 30, 1048587, 36, 31, 12, 37, 28, 655372, 37, 29, 1048587, 37, 30, 1048587, 37, 31, 12, 38, 28, 655375, 38, 29, 1048587, 38, 30, 1048587, 38, 31, 12, 39, 28, 655373, 39, 29, 1048588, 39, 30, 1048591, 39, 31, 1048589, 34, 32, 15, 33, 32, 13, 35, 32, 1048589, 43, 28, 1048587, 43, 29, 1441805, 43, 30, 1441805, 43, 31, 1441807, 43, 32, 13, 44, 28, 12, 44, 29, 1048587, 44, 30, 655372, 44, 31, 11, 44, 32, 11, 45, 28, 12, 45, 29, 1048587, 45, 30, 655372, 45, 31, 655373, 45, 32, 1048589, 46, 28, 1048589, 46, 29, 1048587, 46, 30, 1048587, 46, 31, 12, 47, 28, 655372, 47, 29, 1048587, 47, 30, 1048587, 47, 31, 12, 48, 28, 1441803, 48, 29, 1048587, 48, 30, 1048587, 48, 31, 12, 49, 28, 655373, 49, 29, 1048588, 49, 30, 1048591, 49, 31, 1048589, 48, 27, 1441806, 48, 26, 1441806, 48, 25, 1441806, 48, 24, 1441806, 48, 23, 1441806, 48, 22, 1441806, 48, 21, 1441806, 48, 19, 1441806, 48, 20, 1441806, 48, 18, 1441806, 48, 17, 1441806, 48, 16, 1441806, 48, 15, 1441806, 48, 14, 1441806, 48, 13, 1441806, 33, 35, 1048587, 33, 36, 1441805, 33, 37, 1441805, 33, 38, 1441807, 33, 39, 13, 34, 35, 12, 34, 36, 1048587, 34, 37, 655372, 34, 38, 11, 34, 39, 15, 35, 35, 12, 35, 36, 1048587, 35, 37, 655372, 35, 38, 655373, 36, 35, 1048589, 36, 36, 1048587, 36, 37, 1048587, 36, 38, 1048587, 37, 35, 1441803, 37, 36, 1048587, 37, 37, 1048587, 37, 38, 1441803, 38, 35, 1441803, 38, 36, 1048587, 38, 37, 1048587, 38, 38, 1441803, 39, 35, 1441803, 39, 36, 1441803, 39, 37, 1441803, 39, 38, 1441803, 40, 34, 655373, 40, 39, 1048589, 37, 39, 12, 38, 39, 12, 39, 39, 12, 40, 38, 1048588, 40, 37, 1048591, 40, 36, 1048588, 40, 35, 1048588, 39, 34, 655372, 38, 34, 655375, 37, 34, 655372, 36, 34, 1048589, 33, 43, 1048587, 33, 44, 1441805, 33, 45, 1441805, 33, 46, 1441807, 33, 47, 13, 34, 43, 12, 34, 44, 1048587, 34, 45, 655372, 34, 46, 11, 34, 47, 15, 35, 43, 12, 35, 44, 1048587, 35, 45, 655372, 35, 46, 655373, 36, 42, 1048589, 36, 43, 1048589, 36, 44, 1048587, 36, 45, 1048587, 36, 46, 1048587, 37, 42, 655372, 37, 43, 1441803, 37, 44, 1048587, 37, 45, 1048587, 37, 46, 1441803, 37, 47, 12, 38, 42, 655375, 38, 43, 1441803, 38, 44, 1048587, 38, 45, 1048587, 38, 46, 1441803, 38, 47, 11, 39, 42, 655372, 39, 43, 1441803, 39, 44, 1441803, 39, 45, 1441803, 39, 46, 1441803, 39, 47, 12, 40, 42, 655373, 40, 43, 1048588, 40, 44, 1048588, 40, 45, 1048591, 40, 46, 1048588, 40, 47, 1048589, 38, 48, 1441806, 38, 49, 1441806, 38, 50, 13, 39, 50, 655374, 40, 50, 655374, 41, 50, 655374, 42, 50, 655374, 43, 50, 655374, 44, 50, 1048589, 44, 49, 1048590, 44, 48, 1048590, 44, 47, 1048590, 44, 46, 1048590, 45, 46, 11, 45, 45, 11, 44, 45, 1048590, 44, 44, 1048590, 44, 43, 1048590, 44, 42, 1048590, 44, 41, 1048590, 44, 40, 1048590, 44, 39, 1048590, 44, 38, 1048590, 44, 37, 1048590, 44, 36, 1048590, 44, 35, 1048590, 44, 34, 1048590, 44, 33, 1048590, 52, 13, 1441806, 52, 14, 1441806, 52, 15, 1441806, 52, 16, 1441806, 52, 17, 1441806, 52, 18, 1441806, 52, 19, 1441806, 52, 20, 1441806, 52, 21, 1441806, 52, 22, 1441806, 52, 23, 1441806, 52, 24, 1441806, 52, 25, 1441806, 52, 26, 1441806, 52, 27, 1441806, 52, 12, 1441806, 52, 11, 1441806, 52, 10, 1441806, 52, 9, 1441806, 52, 8, 1441806, 52, 7, 1441806, 52, 6, 1441806, 52, 5, 1441806, 51, 4, 13, 51, 2, 1441805, 53, 2, 655373, 53, 4, 1048589, 53, 3, 1048588, 52, 2, 655372, 51, 3, 1441804, 52, 3, 1441803, 52, 4, 1441803, 52, 28, 655375, 36, 40, 655372, 35, 39, 1048589, 35, 47, 1048589, 36, 47, 12, 36, 39, 11, 58, 13, 1441806, 58, 14, 1441806, 58, 15, 1441806, 58, 16, 1441806, 58, 17, 1441806, 58, 18, 1441806, 58, 19, 1441806, 58, 20, 1441806, 58, 21, 1441806, 58, 22, 1441806, 58, 23, 1441806, 58, 24, 1441806, 58, 25, 1441806, 58, 26, 1441806, 58, 27, 1441806)
 }
 
 [node name="Water" parent="GridMap" unique_id=1567041938 instance=ExtResource("5_i4b26")]
@@ -574,7 +762,32 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 102, 0.30725718, 74)
 [node name="Water144" parent="GridMap" unique_id=1579096319 instance=ExtResource("5_i4b26")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 98, 0.30725718, 74)
 
+[node name="table" parent="GridMap" unique_id=766995061 instance=ExtResource("4_qhew5")]
+transform = Transform3D(-5.4639237e-08, 0, -1.25, 0, 1.25, 0, 1.25, 0, -5.4639237e-08, 147.29317, -1.0270405, 126.22706)
+
+[node name="table2" parent="GridMap" unique_id=1572910101 instance=ExtResource("4_qhew5")]
+transform = Transform3D(-1.25, 0, 1.09278474e-07, 0, 1.25, 0, -1.09278474e-07, 0, -1.25, 142.94653, -1.0270405, 127.99687)
+
+[node name="table7" parent="GridMap" unique_id=1552282417 instance=ExtResource("4_qhew5")]
+transform = Transform3D(-5.4639237e-08, 0, -1.25, 0, 1.25, 0, 1.25, 0, -5.4639237e-08, 187.29317, -1.0270405, 126.22706)
+
+[node name="table8" parent="GridMap" unique_id=753590074 instance=ExtResource("4_qhew5")]
+transform = Transform3D(-1.25, 0, 1.09278474e-07, 0, 1.25, 0, -1.09278474e-07, 0, -1.25, 182.94653, -1.0270405, 127.99687)
+
+[node name="table3" parent="GridMap" unique_id=1222092652 instance=ExtResource("4_qhew5")]
+transform = Transform3D(-5.4639237e-08, 0, -1.25, 0, 1.25, 0, 1.25, 0, -5.4639237e-08, 147.29317, -1.0270405, 158.54897)
+
+[node name="table4" parent="GridMap" unique_id=1173314712 instance=ExtResource("4_qhew5")]
+transform = Transform3D(-1.25, 0, 1.09278474e-07, 0, 1.25, 0, -1.09278474e-07, 0, -1.25, 142.94653, -1.0270405, 155.99687)
+
+[node name="table5" parent="GridMap" unique_id=307016101 instance=ExtResource("4_qhew5")]
+transform = Transform3D(-5.4639237e-08, 0, -1.25, 0, 1.25, 0, 1.25, 0, -5.4639237e-08, 147.29317, -1.0270405, 190.54897)
+
+[node name="table6" parent="GridMap" unique_id=1084687155 instance=ExtResource("4_qhew5")]
+transform = Transform3D(-1.25, 0, 1.09278474e-07, 0, 1.25, 0, -1.09278474e-07, 0, -1.25, 142.94653, -1.0270405, 187.99687)
+
 [node name="Player" parent="." unique_id=609015622 instance=ExtResource("2_7ek71")]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 148.48375, 0, 119.62165)
 step_interval = 0.6
 
 [node name="Collision" type="Node3D" parent="." unique_id=469436502]
@@ -801,6 +1014,19 @@ mesh = SubResource("ArrayMesh_qcr6t")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Collision/CSGBakedMeshInstance3D/StaticBody3D" unique_id=1875945175]
 shape = SubResource("BoxShape3D_8hnkx")
 
+[node name="CSGBox3D2" type="CSGBox3D" parent="Collision" unique_id=672076917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48277926, 0)
+visible = false
+
+[node name="CSGBakedMeshInstance3D25" type="MeshInstance3D" parent="Collision" unique_id=1758974225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.006381, -0.48277926, 0.009948909)
+mesh = SubResource("ArrayMesh_qo58v")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Collision/CSGBakedMeshInstance3D25" unique_id=1469202179]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision/CSGBakedMeshInstance3D25/StaticBody3D" unique_id=532671976]
+shape = SubResource("ConcavePolygonShape3D_cn3ks")
+
 [node name="Triggers" type="Node3D" parent="." unique_id=562089375]
 
 [node name="MoveRoom" type="Area3D" parent="Triggers" unique_id=1499956908]
@@ -809,14 +1035,43 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 54)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Triggers/MoveRoom" unique_id=358815776]
 shape = SubResource("BoxShape3D_x55pu")
 
+[node name="ShiftHouse1" type="Area3D" parent="Triggers" unique_id=1625570465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 134.3059, 0, 133.04329)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Triggers/ShiftHouse1" unique_id=888036930]
+shape = SubResource("BoxShape3D_qcr6t")
+
+[node name="ShiftHouse2" type="Area3D" parent="Triggers" unique_id=1407334488]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130.52176, 0, 142.5856)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Triggers/ShiftHouse2" unique_id=1256334892]
+shape = SubResource("BoxShape3D_42dno")
+
+[node name="HallwayShift" type="Area3D" parent="Triggers" unique_id=915885957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 193.56122, 0, 77.6942)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Triggers/HallwayShift" unique_id=1709875299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12055969, 0.92165023, 0.18457031)
+shape = SubResource("BoxShape3D_x3oge")
+
+[node name="HallwayLoop" type="Area3D" parent="Triggers" unique_id=1776452788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 234.56122, 0, 64.794464)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Triggers/HallwayLoop" unique_id=2128480464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12055969, 0.92165023, 0.18457031)
+shape = SubResource("BoxShape3D_hpoqo")
+
 [node name="MazeDoor" parent="." unique_id=848333386 node_paths=PackedStringArray("location", "world_environment") instance=ExtResource("4_x3ulg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.84174, 0.045368433, 32.037937)
 location = NodePath("../Markers/MazeEntry")
+music = ExtResource("6_cn3ks")
 world_environment = NodePath("../WorldEnvironment")
 
 [node name="WaterDoor" parent="." unique_id=370825834 node_paths=PackedStringArray("location", "world_environment") instance=ExtResource("4_x3ulg")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 100.047775, 0.045368433, -1.974403)
 location = NodePath("../Markers/WaterEntry")
+music = ExtResource("7_6k8aw")
+ambience = ExtResource("8_0pfdp")
 color = Color(1, 1, 1, 1)
 world_environment = NodePath("../WorldEnvironment")
 
@@ -828,8 +1083,201 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.99198, 0, 0.9543228)
 [node name="WaterEntry" type="Marker3D" parent="Markers" unique_id=868858256]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85.99198, 0, 70.95432)
 
-[node name="Item" parent="." unique_id=803119088 instance=ExtResource("6_5o06j")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4097085, -4.7683716e-07, -3.95848)
+[node name="GreenKey" parent="." unique_id=803119088 instance=ExtResource("6_5o06j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.699133, -4.7683716e-07, 0.91917133)
 data = ExtResource("7_qo58v")
 
+[node name="StartMenu" parent="." unique_id=626587683 instance=ExtResource("8_qo58v")]
+
+[node name="OpeningCutscene" type="AnimationPlayer" parent="." unique_id=1755160610]
+libraries/ = SubResource("AnimationLibrary_qo58v")
+autoplay = &"opening_scene"
+
+[node name="tree_trunk" parent="." unique_id=1881502918 instance=ExtResource("12_0pfdp")]
+transform = Transform3D(1.66, 0, 0, 0, 1.66, 0, 0, 0, 1.66, 7.982167, 0.48843908, -3.6647935)
+
+[node name="tree_trunk2" parent="." unique_id=1830692417 instance=ExtResource("12_0pfdp")]
+transform = Transform3D(0.5299365, 0, -1.5731393, 0, 1.66, 0, 1.5731393, 0, 0.5299365, 8.12808, 0.48843908, -9.1352)
+
+[node name="tree_trunk3" parent="." unique_id=1167441480 instance=ExtResource("12_0pfdp")]
+transform = Transform3D(1.6078671, 0, -0.41275075, 0, 1.66, 0, 0.41275075, 0, 1.6078671, 0.36140394, 0.48843908, -1.6869111)
+
+[node name="tree_trunk4" parent="." unique_id=1330557588 instance=ExtResource("12_0pfdp")]
+transform = Transform3D(0.74749327, 0, -1.4821787, 0, 1.66, 0, 1.4821787, 0, 0.74749327, -4.3025746, 0.48843908, -6.4958305)
+
+[node name="tree_trunk6" parent="." unique_id=2043944204 instance=ExtResource("12_0pfdp")]
+transform = Transform3D(1.1273941, 0, 1.2184343, 0, 1.66, 0, -1.2184343, 0, 1.1273941, -11.45917, 0.48843908, -10.522951)
+
+[node name="tree_trunk7" parent="." unique_id=568117047 instance=ExtResource("12_0pfdp")]
+transform = Transform3D(1.6599243, 0, 0.015838504, 0, 1.66, 0, -0.015838504, 0, 1.6599243, 0.4303789, 0.48843908, -12.573338)
+
+[node name="tree_trunk8" parent="." unique_id=403951135 instance=ExtResource("12_0pfdp")]
+transform = Transform3D(1.1104674, 0, -1.2338808, 0, 1.66, 0, 1.2338808, 0, 1.1104674, 7.5870943, 0.48843908, 5.196697)
+
+[node name="tree_trunk9" parent="." unique_id=732729740 instance=ExtResource("12_0pfdp")]
+transform = Transform3D(1.4482496, 0, 0.81127846, 0, 1.66, 0, -0.81127846, 0, 1.4482496, -9.822608, 0.48843908, 12.6836815)
+
+[node name="tree_trunk10" parent="." unique_id=194622841 instance=ExtResource("12_0pfdp")]
+transform = Transform3D(1.0322766, 0, -1.3000017, 0, 1.66, 0, 1.3000017, 0, 1.0322766, -10.682697, 0.48843908, 6.2988605)
+
+[node name="tree_trunk11" parent="." unique_id=649351968 instance=ExtResource("12_0pfdp")]
+transform = Transform3D(-0.3401987, 0, -1.6247659, 0, 1.66, 0, 1.6247659, 0, -0.3401987, -5.689473, 0.48843908, 7.252055)
+
+[node name="tree_trunk12" parent="." unique_id=1312526047 instance=ExtResource("12_0pfdp")]
+transform = Transform3D(1.2831112, 0, 1.0531975, 0, 1.66, 0, -1.0531975, 0, 1.2831112, 12.838649, 0.48843908, 17.662315)
+
+[node name="tree_trunk5" parent="." unique_id=2030071123 instance=ExtResource("12_0pfdp")]
+transform = Transform3D(0.2520444, 0, -1.640754, 0, 1.66, 0, 1.640754, 0, 0.2520444, -11.750059, 0.48843908, -3.3604798)
+
+[node name="shovel" parent="." unique_id=226716840 instance=ExtResource("13_wrutw")]
+transform = Transform3D(0.29000002, 0, 0, 0, 0.21293509, 0.19687222, 0, -0.19687222, 0.21293509, 0.33084798, 0.24518573, -0.75495565)
+
+[node name="BookPile" type="Node3D" parent="." unique_id=1508327991]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.72038, 0.04844868, -5.4078693)
+
+[node name="book_yellow_01" parent="BookPile" unique_id=2047211329 instance=ExtResource("14_qhew5")]
+transform = Transform3D(1.327245, -1.4961354, 6.5398154e-08, 0, -8.742278e-08, -2, 1.4961354, 1.327245, -5.8015722e-08, 0, 0.08819711, 0)
+
+[node name="book_red_01" parent="BookPile" unique_id=1828069374 instance=ExtResource("15_mfdcn")]
+transform = Transform3D(-1.312118, -1.5094192, 6.597881e-08, 0, -8.742278e-08, -2, 1.5094192, -1.312118, 5.73545e-08, 0, 0.17859936, 0)
+
+[node name="book_blue_07" parent="BookPile" unique_id=1534510426 instance=ExtResource("16_qcr6t")]
+transform = Transform3D(1.8126155, -0.84523654, 3.6946464e-08, 0, -8.742278e-08, -2, 0.84523654, 1.8126155, -7.923194e-08, 0, 0, 0)
+
+[node name="BookPile2" type="Node3D" parent="." unique_id=1619704064]
+transform = Transform3D(0.44252762, 0, -0.89675486, 0, 1, 0, 0.89675486, 0, 0.44252762, 82.857, 0.04844868, -7.3585825)
+
+[node name="book_yellow_01" parent="BookPile2" unique_id=1468118766 instance=ExtResource("14_qhew5")]
+transform = Transform3D(1.327245, -1.4961354, 6.5398154e-08, 0, -8.742278e-08, -2, 1.4961354, 1.327245, -5.8015722e-08, 0, 0.08819711, 0)
+
+[node name="book_red_01" parent="BookPile2" unique_id=451757670 instance=ExtResource("15_mfdcn")]
+transform = Transform3D(-1.312118, -1.5094192, 6.597881e-08, 0, -8.742278e-08, -2, 1.5094192, -1.312118, 5.73545e-08, 0, 0.17859936, 0)
+
+[node name="book_blue_07" parent="BookPile2" unique_id=1303547385 instance=ExtResource("16_qcr6t")]
+transform = Transform3D(1.8126155, -0.84523654, 3.6946464e-08, 0, -8.742278e-08, -2, 0.84523654, 1.8126155, -7.923194e-08, 0, 0, 0)
+
+[node name="BookPile3" type="Node3D" parent="." unique_id=1579149204]
+transform = Transform3D(-0.69582295, 0, 0.7182133, 0, 1, 0, -0.7182133, 0, -0.69582295, 91.52014, 0.04844868, 4.661669)
+
+[node name="book_yellow_01" parent="BookPile3" unique_id=1276041145 instance=ExtResource("14_qhew5")]
+transform = Transform3D(1.327245, -1.4961354, 6.5398154e-08, 0, -8.742278e-08, -2, 1.4961354, 1.327245, -5.8015722e-08, 0, 0.08819711, 0)
+
+[node name="book_red_01" parent="BookPile3" unique_id=1698734975 instance=ExtResource("15_mfdcn")]
+transform = Transform3D(-1.312118, -1.5094192, 6.597881e-08, 0, -8.742278e-08, -2, 1.5094192, -1.312118, 5.73545e-08, 0, 0.17859936, 0)
+
+[node name="book_blue_07" parent="BookPile3" unique_id=2096954750 instance=ExtResource("16_qcr6t")]
+transform = Transform3D(1.8126155, -0.84523654, 3.6946464e-08, 0, -8.742278e-08, -2, 0.84523654, 1.8126155, -7.923194e-08, 0, 0, 0)
+
+[node name="BookPile4" type="Node3D" parent="." unique_id=2114335274]
+transform = Transform3D(0.1516968, 0, -0.98842704, 0, 1, 0, 0.98842704, 0, 0.1516968, 98.88134, 0.04844868, 9.171234)
+
+[node name="book_yellow_01" parent="BookPile4" unique_id=515543619 instance=ExtResource("14_qhew5")]
+transform = Transform3D(1.327245, -1.4961354, 6.5398154e-08, 0, -8.742278e-08, -2, 1.4961354, 1.327245, -5.8015722e-08, 0, 0.08819711, 0)
+
+[node name="book_red_01" parent="BookPile4" unique_id=1648502650 instance=ExtResource("15_mfdcn")]
+transform = Transform3D(-1.312118, -1.5094192, 6.597881e-08, 0, -8.742278e-08, -2, 1.5094192, -1.312118, 5.73545e-08, 0, 0.17859936, 0)
+
+[node name="book_blue_07" parent="BookPile4" unique_id=822572035 instance=ExtResource("16_qcr6t")]
+transform = Transform3D(1.8126155, -0.84523654, 3.6946464e-08, 0, -8.742278e-08, -2, 0.84523654, 1.8126155, -7.923194e-08, 0, 0, 0)
+
+[node name="BookPile5" type="Node3D" parent="." unique_id=1700226921]
+transform = Transform3D(-0.60476625, 0, -0.796403, 0, 1, 0, 0.796403, 0, -0.60476625, 98.88134, 0.04844868, 14.580941)
+
+[node name="book_yellow_01" parent="BookPile5" unique_id=1359216938 instance=ExtResource("14_qhew5")]
+transform = Transform3D(1.327245, -1.4961354, 6.5398154e-08, 0, -8.742278e-08, -2, 1.4961354, 1.327245, -5.8015722e-08, 0, 0.08819711, 0)
+
+[node name="book_red_01" parent="BookPile5" unique_id=1405303628 instance=ExtResource("15_mfdcn")]
+transform = Transform3D(-1.312118, -1.5094192, 6.597881e-08, 0, -8.742278e-08, -2, 1.5094192, -1.312118, 5.73545e-08, 0, 0.17859936, 0)
+
+[node name="book_blue_07" parent="BookPile5" unique_id=1084701889 instance=ExtResource("16_qcr6t")]
+transform = Transform3D(1.8126155, -0.84523654, 3.6946464e-08, 0, -8.742278e-08, -2, 0.84523654, 1.8126155, -7.923194e-08, 0, 0, 0)
+
+[node name="BookPile6" type="Node3D" parent="." unique_id=202920493]
+transform = Transform3D(-0.934708, 0, 0.3554165, 0, 1, 0, -0.3554165, 0, -0.934708, 94.37031, 0.04844868, 22.810448)
+
+[node name="book_yellow_01" parent="BookPile6" unique_id=1578896391 instance=ExtResource("14_qhew5")]
+transform = Transform3D(1.327245, -1.4961354, 6.5398154e-08, 0, -8.742278e-08, -2, 1.4961354, 1.327245, -5.8015722e-08, 0, 0.08819711, 0)
+
+[node name="book_red_01" parent="BookPile6" unique_id=1068366859 instance=ExtResource("15_mfdcn")]
+transform = Transform3D(-1.312118, -1.5094192, 6.597881e-08, 0, -8.742278e-08, -2, 1.5094192, -1.312118, 5.73545e-08, 0, 0.17859936, 0)
+
+[node name="book_blue_07" parent="BookPile6" unique_id=896601745 instance=ExtResource("16_qcr6t")]
+transform = Transform3D(1.8126155, -0.84523654, 3.6946464e-08, 0, -8.742278e-08, -2, 0.84523654, 1.8126155, -7.923194e-08, 0, 0, 0)
+
+[node name="BookPile7" type="Node3D" parent="." unique_id=441691383]
+transform = Transform3D(0.33808446, 0, -0.94111574, 0, 1, 0, 0.94111574, 0, 0.33808446, 72.584335, 0.04844868, 27.107414)
+
+[node name="book_yellow_01" parent="BookPile7" unique_id=407813624 instance=ExtResource("14_qhew5")]
+transform = Transform3D(1.327245, -1.4961354, 6.5398154e-08, 0, -8.742278e-08, -2, 1.4961354, 1.327245, -5.8015722e-08, 0, 0.08819711, 0)
+
+[node name="book_red_01" parent="BookPile7" unique_id=140175096 instance=ExtResource("15_mfdcn")]
+transform = Transform3D(-1.312118, -1.5094192, 6.597881e-08, 0, -8.742278e-08, -2, 1.5094192, -1.312118, 5.73545e-08, 0, 0.17859936, 0)
+
+[node name="book_blue_07" parent="BookPile7" unique_id=2071722985 instance=ExtResource("16_qcr6t")]
+transform = Transform3D(1.8126155, -0.84523654, 3.6946464e-08, 0, -8.742278e-08, -2, 0.84523654, 1.8126155, -7.923194e-08, 0, 0, 0)
+
+[node name="BookPile8" type="Node3D" parent="." unique_id=613128189]
+transform = Transform3D(-0.99593014, 0, 0.09012818, 0, 1, 0, -0.09012818, 0, -0.99593014, 70.38642, 0.04844868, 5.7494926)
+
+[node name="book_yellow_01" parent="BookPile8" unique_id=1279208121 instance=ExtResource("14_qhew5")]
+transform = Transform3D(1.327245, -1.4961354, 6.5398154e-08, 0, -8.742278e-08, -2, 1.4961354, 1.327245, -5.8015722e-08, 0, 0.08819711, 0)
+
+[node name="book_red_01" parent="BookPile8" unique_id=603343149 instance=ExtResource("15_mfdcn")]
+transform = Transform3D(-1.312118, -1.5094192, 6.597881e-08, 0, -8.742278e-08, -2, 1.5094192, -1.312118, 5.73545e-08, 0, 0.17859936, 0)
+
+[node name="book_blue_07" parent="BookPile8" unique_id=60753840 instance=ExtResource("16_qcr6t")]
+transform = Transform3D(1.8126155, -0.84523654, 3.6946464e-08, 0, -8.742278e-08, -2, 0.84523654, 1.8126155, -7.923194e-08, 0, 0, 0)
+
+[node name="BookPile9" type="Node3D" parent="." unique_id=381335060]
+transform = Transform3D(-0.99593014, 0, 0.09012818, 0, 1, 0, -0.09012818, 0, -0.99593014, 104.85323, 0.04844868, 10.575277)
+
+[node name="book_yellow_01" parent="BookPile9" unique_id=1492991119 instance=ExtResource("14_qhew5")]
+transform = Transform3D(1.327245, -1.4961354, 6.5398154e-08, 0, -8.742278e-08, -2, 1.4961354, 1.327245, -5.8015722e-08, 0, 0.08819711, 0)
+
+[node name="book_red_01" parent="BookPile9" unique_id=1941834264 instance=ExtResource("15_mfdcn")]
+transform = Transform3D(-1.312118, -1.5094192, 6.597881e-08, 0, -8.742278e-08, -2, 1.5094192, -1.312118, 5.73545e-08, 0, 0.17859936, 0)
+
+[node name="book_blue_07" parent="BookPile9" unique_id=955251480 instance=ExtResource("16_qcr6t")]
+transform = Transform3D(1.8126155, -0.84523654, 3.6946464e-08, 0, -8.742278e-08, -2, 0.84523654, 1.8126155, -7.923194e-08, 0, 0, 0)
+
+[node name="BookPile10" type="Node3D" parent="." unique_id=185093162]
+transform = Transform3D(0.26975605, 0, 0.9629287, 0, 1, 0, -0.9629287, 0, 0.26975605, 111.00918, 0.04844892, 19.427948)
+
+[node name="book_yellow_01" parent="BookPile10" unique_id=208883962 instance=ExtResource("14_qhew5")]
+transform = Transform3D(1.327245, -1.4961354, 6.5398154e-08, 0, -8.742278e-08, -2, 1.4961354, 1.327245, -5.8015722e-08, 0, 0.08819711, 0)
+
+[node name="book_red_01" parent="BookPile10" unique_id=1955900676 instance=ExtResource("15_mfdcn")]
+transform = Transform3D(-1.312118, -1.5094192, 6.597881e-08, 0, -8.742278e-08, -2, 1.5094192, -1.312118, 5.73545e-08, 0, 0.17859936, 0)
+
+[node name="book_blue_07" parent="BookPile10" unique_id=1003140025 instance=ExtResource("16_qcr6t")]
+transform = Transform3D(1.8126155, -0.84523654, 3.6946464e-08, 0, -8.742278e-08, -2, 0.84523654, 1.8126155, -7.923194e-08, 0, 0, 0)
+
+[node name="BookPile11" type="Node3D" parent="." unique_id=464120178]
+transform = Transform3D(0.26975605, 0, 0.9629287, 0, 1, 0, -0.9629287, 0, 0.26975605, 107.19789, 0.048449397, -3.3960757)
+
+[node name="book_yellow_01" parent="BookPile11" unique_id=864205626 instance=ExtResource("14_qhew5")]
+transform = Transform3D(1.327245, -1.4961354, 6.5398154e-08, 0, -8.742278e-08, -2, 1.4961354, 1.327245, -5.8015722e-08, 0, 0.08819711, 0)
+
+[node name="book_red_01" parent="BookPile11" unique_id=6849099 instance=ExtResource("15_mfdcn")]
+transform = Transform3D(-1.312118, -1.5094192, 6.597881e-08, 0, -8.742278e-08, -2, 1.5094192, -1.312118, 5.73545e-08, 0, 0.17859936, 0)
+
+[node name="book_blue_07" parent="BookPile11" unique_id=1388889082 instance=ExtResource("16_qcr6t")]
+transform = Transform3D(1.8126155, -0.84523654, 3.6946464e-08, 0, -8.742278e-08, -2, 0.84523654, 1.8126155, -7.923194e-08, 0, 0, 0)
+
+[node name="BookPile12" type="Node3D" parent="." unique_id=192854246]
+transform = Transform3D(0.26975605, 0, 0.9629287, 0, 1, 0, -0.9629287, 0, 0.26975605, 107.19789, 0.048449397, -3.3960757)
+
+[node name="book_yellow_01" parent="BookPile12" unique_id=412670873 instance=ExtResource("14_qhew5")]
+transform = Transform3D(1.327245, -1.4961354, 6.5398154e-08, 0, -8.742278e-08, -2, 1.4961354, 1.327245, -5.8015722e-08, 0, 0.08819711, 0)
+
+[node name="book_red_01" parent="BookPile12" unique_id=1912440248 instance=ExtResource("15_mfdcn")]
+transform = Transform3D(-1.312118, -1.5094192, 6.597881e-08, 0, -8.742278e-08, -2, 1.5094192, -1.312118, 5.73545e-08, 0, 0.17859936, 0)
+
+[node name="book_blue_07" parent="BookPile12" unique_id=323572851 instance=ExtResource("16_qcr6t")]
+transform = Transform3D(1.8126155, -0.84523654, 3.6946464e-08, 0, -8.742278e-08, -2, 0.84523654, 1.8126155, -7.923194e-08, 0, 0, 0)
+
 [connection signal="body_entered" from="Triggers/MoveRoom" to="." method="_on_move_room_body_entered"]
+[connection signal="body_entered" from="Triggers/ShiftHouse1" to="." method="_on_shift_house_1_body_entered"]
+[connection signal="startgame" from="StartMenu" to="." method="game_started" flags=6]
+
+[editable path="StartMenu"]

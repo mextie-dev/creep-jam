@@ -6,6 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://b6ojbr3hjpw4f" path="res://assets/models/inventory_slot.tscn" id="3_d3xb4"]
 [ext_resource type="Texture2D" uid="uid://bayse033cty8u" path="res://assets/models/Screenshot 2026-08-11 at 19.43.08.png" id="4_mxa3g"]
 [ext_resource type="PackedScene" uid="uid://c2ty5uvwnup2m" path="res://assets/models/compass.tscn" id="5_2nc7s"]
+[ext_resource type="Script" uid="uid://difl0ca7weamg" path="res://inventory_ui.gd" id="6_e8sti"]
+[ext_resource type="FontFile" uid="uid://dfqbqtmghn8cq" path="res://PlayfairDisplay-Italic-VariableFont_wght.ttf" id="7_mxa3g"]
+[ext_resource type="Theme" uid="uid://bc6e3kftayb03" path="res://new_theme.tres" id="8_q2yj1"]
 
 [sub_resource type="Animation" id="Animation_d3xb4"]
 length = 0.001
@@ -331,6 +334,7 @@ script = ExtResource("1_d3xb4")
 libraries/ = SubResource("AnimationLibrary_e8sti")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=527817088]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -343,12 +347,12 @@ own_world_3d = true
 transparent_bg = true
 handle_input_locally = false
 size = Vector2i(320, 240)
-render_target_update_mode = 4
+render_target_update_mode = 0
 
 [node name="Boxes" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=1882565833]
 
 [node name="compass2" parent="SubViewportContainer/SubViewport/Boxes" unique_id=1123179977 instance=ExtResource("5_2nc7s")]
-transform = Transform3D(0.13469285, 0.31921512, 0.9380616, -0.31350937, 0.91178393, -0.2652575, -0.9399839, -0.25836277, 0.22288775, 1.2445583, 0.69591284, -2.0378094)
+transform = Transform3D(0.13469285, 0.3192151, 0.9380616, -0.31350937, 0.9117839, -0.2652575, -0.9399839, -0.25836277, 0.22288775, 1.2445583, 0.69591284, -2.0378094)
 
 [node name="rectangle_box2" parent="SubViewportContainer/SubViewport/Boxes" unique_id=733582292 instance=ExtResource("1_p81d2")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.8033707, 0.83068544, -1.676391)
@@ -375,6 +379,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("6_e8sti")
 
 [node name="BASE" type="Sprite2D" parent="InventoryUI" unique_id=429049293]
 visible = false
@@ -388,35 +393,38 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="TextureRect" type="TextureRect" parent="InventoryUI/Slot1" unique_id=756935252]
+custom_maximum_size = Vector2(32, 32)
 layout_mode = 0
-offset_left = 158.0
-offset_top = 178.0
-offset_right = 198.0
-offset_bottom = 218.0
+offset_left = 160.0
+offset_top = 181.0
+offset_right = 192.0
+offset_bottom = 213.0
 
 [node name="Slot2" type="Control" parent="InventoryUI" unique_id=867580816]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="TextureRect" type="TextureRect" parent="InventoryUI/Slot2" unique_id=2083473434]
+[node name="TextureRect" type="TextureRect" parent="InventoryUI/Slot2" unique_id=2100239355]
+custom_maximum_size = Vector2(32, 32)
 layout_mode = 0
-offset_left = 211.0
-offset_top = 178.0
-offset_right = 251.0
-offset_bottom = 218.0
+offset_left = 214.0
+offset_top = 181.0
+offset_right = 246.0
+offset_bottom = 213.0
 
 [node name="Slot3" type="Control" parent="InventoryUI" unique_id=597065191]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="TextureRect" type="TextureRect" parent="InventoryUI/Slot3" unique_id=1921312540]
+[node name="TextureRect" type="TextureRect" parent="InventoryUI/Slot3" unique_id=964963068]
+custom_maximum_size = Vector2(32, 32)
 layout_mode = 0
-offset_left = 266.0
-offset_top = 178.0
-offset_right = 306.0
-offset_bottom = 218.0
+offset_left = 269.0
+offset_top = 181.0
+offset_right = 301.0
+offset_bottom = 213.0
 
 [node name="QuestDescription" type="Label" parent="InventoryUI" unique_id=448861476]
 layout_mode = 0
@@ -424,14 +432,20 @@ offset_left = 40.0
 offset_top = 83.0
 offset_right = 118.0
 offset_bottom = 212.0
+theme = ExtResource("8_q2yj1")
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("7_mxa3g")
 text = "This is what it looks like to have a quest."
 autowrap_mode = 3
 
 [node name="CurrentObjective" type="Label" parent="InventoryUI" unique_id=439562448]
 layout_mode = 0
-offset_left = 37.0
-offset_top = 7.0
-offset_right = 120.0
-offset_bottom = 56.0
-text = "Current Objective"
+offset_left = 38.0
+offset_top = 10.0
+offset_right = 121.0
+offset_bottom = 59.0
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("7_mxa3g")
+theme_override_font_sizes/font_size = 30
+text = "Quest:"
 autowrap_mode = 3
