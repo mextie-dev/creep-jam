@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://c5mul8k05jkym"]
+
+[ext_resource type="PackedScene" uid="uid://c2gvajeo3sixr" path="res://assets/fence.glb" id="1_smisu"]
+[ext_resource type="Texture2D" uid="uid://djghuuwp5dg8p" path="res://assets/fence.png" id="2_ldgmp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n88l1"]
+resource_name = "Material.001"
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_texture = ExtResource("2_ldgmp")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_smisu"]
+size = Vector3(2, 0.001, 2)
+
+[node name="fence" unique_id=1048803159 instance=ExtResource("1_smisu")]
+
+[node name="Plane" parent="." index="0" unique_id=1469991652]
+surface_material_override/0 = SubResource("StandardMaterial3D_n88l1")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Plane" index="0" unique_id=1254451167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5e-06, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Plane/StaticBody3D" index="0" unique_id=112689437]
+shape = SubResource("BoxShape3D_smisu")

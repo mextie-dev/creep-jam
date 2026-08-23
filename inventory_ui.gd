@@ -9,7 +9,7 @@ func refresh_icons(items):
 	if items[0]:
 		slot_1_texture.texture = items[0].item_icon
 	if items[1]:
-		slot_1_texture.texture = items[1].item_icon
+		slot_2_texture.texture = items[1].item_icon
 	if items[2]:
-		slot_1_texture.texture = items[2].item_icon
+		slot_3_texture.texture = items[2].item_icon
 	

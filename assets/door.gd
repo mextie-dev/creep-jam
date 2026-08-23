@@ -13,6 +13,7 @@ extends Node3D
 @export var color : Color
 @export var locked := false
 @export var key_id : String
+@export var quest : String
 
 @export var world_environment : WorldEnvironment
 
@@ -40,6 +41,7 @@ func close():
 	PlayerRef.player.ambience.stream = ambience
 	PlayerRef.player.door_close.play()
 	PlayerRef.player.global_position = location.global_position
+	PlayerRef.player.pause_menu.quest_description.text = quest
 	PlayerRef.player.do_blackout()
 	animated_sprite_3d.frame = 0
 

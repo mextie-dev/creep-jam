@@ -352,7 +352,7 @@ render_target_update_mode = 0
 [node name="Boxes" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=1882565833]
 
 [node name="compass2" parent="SubViewportContainer/SubViewport/Boxes" unique_id=1123179977 instance=ExtResource("5_2nc7s")]
-transform = Transform3D(0.13469285, 0.3192151, 0.9380616, -0.31350937, 0.9117839, -0.2652575, -0.9399839, -0.25836277, 0.22288775, 1.2445583, 0.69591284, -2.0378094)
+transform = Transform3D(0.13469285, 0.3192151, 0.9380616, -0.31350937, 0.9117838, -0.2652575, -0.9399839, -0.25836274, 0.22288775, 1.2445583, 0.69591284, -2.0378094)
 
 [node name="rectangle_box2" parent="SubViewportContainer/SubViewport/Boxes" unique_id=733582292 instance=ExtResource("1_p81d2")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.8033707, 0.83068544, -1.676391)
@@ -372,7 +372,6 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.20
 [node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport" unique_id=73404266]
 
 [node name="InventoryUI" type="Control" parent="." unique_id=503485941]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -435,7 +434,8 @@ offset_bottom = 212.0
 theme = ExtResource("8_q2yj1")
 theme_override_constants/outline_size = 3
 theme_override_fonts/font = ExtResource("7_mxa3g")
-text = "This is what it looks like to have a quest."
+theme_override_font_sizes/font_size = 20
+text = "Where am I?"
 autowrap_mode = 3
 
 [node name="CurrentObjective" type="Label" parent="InventoryUI" unique_id=439562448]

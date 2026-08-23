@@ -1,5 +1,6 @@
 extends Node3D
 
+var jump_music = preload("res://sounds/23980 Der er måske en lille pige, der drømmer om dig.mp3")
 
 func _on_move_room_body_entered(body: Node3D) -> void:
 	if body == PlayerRef.player:
@@ -11,7 +12,14 @@ func game_started():
 
 
 func _on_shift_house_1_body_entered(body: Node3D) -> void:
-	if PlayerRef.player.started:
-		print("hit shift house")
-		if body == PlayerRef.player:
-			body.global_position.z += 28
+	#await get_tree().process_frame
+	print("hit shift house")
+	if body == PlayerRef.player:
+		body.global_position.z += 28
+
+
+func _on_shift_house_2_body_entered(body: Node3D) -> void:
+	await get_tree().process_frame
+	print("hit shift house")
+	if body == PlayerRef.player:
+		body.global_position.z += 32

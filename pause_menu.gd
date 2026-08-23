@@ -2,6 +2,7 @@ extends CanvasLayer
 
 @onready var inventory_ui: Control = $InventoryUI
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var quest_description: Label = $InventoryUI/QuestDescription
 
 
 func open_inv():
