@@ -17,6 +17,10 @@ extends Node3D
 
 @export var world_environment : WorldEnvironment
 
+@export var end_door := false
+
+signal end
+
 func _ready() -> void:
 	if !works:
 		self.process_mode = Node.PROCESS_MODE_DISABLED
@@ -31,6 +35,9 @@ func open():
 
 
 func close():
+	if end_door:
+		end.emit()
+		return
 	world_environment.environment.fog_light_color = color
 	if world_environment.environment.fog_light_color == Color.BLACK:
 		print("hit")

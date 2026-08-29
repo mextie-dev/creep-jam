@@ -14,13 +14,16 @@
 [ext_resource type="Resource" uid="uid://vxw80mc8gbij" path="res://items/green_key.tres" id="7_qo58v"]
 [ext_resource type="AudioStream" uid="uid://c31nopjwdr2vk" path="res://sounds/waves.ogg" id="8_0pfdp"]
 [ext_resource type="PackedScene" uid="uid://ckv5iundqgd2e" path="res://start_menu.tscn" id="8_qo58v"]
+[ext_resource type="PackedScene" uid="uid://du7xnsamds1d2" path="res://assets/models/pig.tscn" id="8_x3oge"]
 [ext_resource type="PackedScene" uid="uid://j36fhua36l7r" path="res://assets/models/tree_trunk.tscn" id="12_0pfdp"]
+[ext_resource type="PackedScene" uid="uid://dcbaeqhvgiyqr" path="res://assets/models/thing.tscn" id="13_l2agt"]
 [ext_resource type="PackedScene" uid="uid://choljc2pjv5rb" path="res://assets/models/shovel.tscn" id="13_wrutw"]
 [ext_resource type="PackedScene" uid="uid://djef5yfe884my" path="res://assets/models/book_yellow_01.tscn" id="14_qhew5"]
 [ext_resource type="PackedScene" uid="uid://bvtu6juu13rag" path="res://assets/models/book_red_01.tscn" id="15_mfdcn"]
 [ext_resource type="PackedScene" uid="uid://c6dl35mtdk8oe" path="res://assets/models/book_blue_07.tscn" id="16_qcr6t"]
 [ext_resource type="Resource" uid="uid://cyhmusadscejw" path="res://items/red_key.tres" id="18_mfdcn"]
 [ext_resource type="PackedScene" uid="uid://c5mul8k05jkym" path="res://assets/models/fence.tscn" id="21_42dno"]
+[ext_resource type="Resource" uid="uid://brfxlsi0omdak" path="res://items/blue_key.tres" id="24_jen5r"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_igwmj"]
 sky_top_color = Color(1, 1, 1, 1)
@@ -1230,7 +1233,7 @@ transform = Transform3D(-3.9777365e-08, 0, 0.91, 0, 0.91, 0, -0.91, 0, -3.977736
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84.77232, -0.15603375, 89.46409)
 location = NodePath("../../Markers/HouseEntry")
 music = ExtResource("7_8hnkx")
-quest = "This house feels strange. I should leave."
+quest = "This house feels strange."
 world_environment = NodePath("../../WorldEnvironment")
 
 [node name="Door2" parent="GridMap" unique_id=2042202043 node_paths=PackedStringArray("location", "world_environment") instance=ExtResource("4_x3ulg")]
@@ -1240,7 +1243,7 @@ quest = "I don't feel tired anymore."
 world_environment = NodePath("../../WorldEnvironment")
 
 [node name="Player" parent="." unique_id=609015622 instance=ExtResource("2_7ek71")]
-transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 9.045677, 0, 0.24480677)
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 2.0874786, 0, 2.221283)
 step_interval = 0.6
 
 [node name="Collision" type="Node3D" parent="." unique_id=469436502]
@@ -1480,6 +1483,30 @@ mesh = SubResource("ArrayMesh_qo58v")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Collision/CSGBakedMeshInstance3D25/StaticBody3D" unique_id=532671976]
 shape = SubResource("ConcavePolygonShape3D_cn3ks")
 
+[node name="Pig" parent="." unique_id=166436854 instance=ExtResource("8_x3oge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.070091, 0.050977826, 9.727546)
+
+[node name="Pig2" parent="." unique_id=1256917001 instance=ExtResource("8_x3oge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.418521, 0.050977826, 13.948849)
+
+[node name="Pig7" parent="." unique_id=910981385 instance=ExtResource("8_x3oge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.768629, 0.050977826, 9.432108)
+
+[node name="Pig8" parent="." unique_id=1833730886 instance=ExtResource("8_x3oge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.768629, 0.050977826, 9.432108)
+
+[node name="Pig3" parent="." unique_id=791802497 instance=ExtResource("8_x3oge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.849286, 0.050977826, 9.841269)
+
+[node name="Pig4" parent="." unique_id=637865625 instance=ExtResource("8_x3oge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.364116, 0.050977826, 12.090043)
+
+[node name="Pig5" parent="." unique_id=1569400445 instance=ExtResource("8_x3oge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2551775, 0.050977826, 14.465035)
+
+[node name="Pig6" parent="." unique_id=1286090939 instance=ExtResource("8_x3oge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.358011, 0.050977826, 14.4443245)
+
 [node name="Triggers" type="Node3D" parent="." unique_id=562089375]
 
 [node name="MoveRoom" type="Area3D" parent="Triggers" unique_id=1499956908]
@@ -1543,8 +1570,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 135.77744, 0, 117.78609)
 gizmo_extents = 3.0
 
 [node name="FinalRoomEntry" type="Marker3D" parent="Markers" unique_id=758351307]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 239.5368, 0, 11.80378)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 251.73473, 0, 27.776096)
 gizmo_extents = 3.0
+
+[node name="Thing" parent="Markers" unique_id=677023562 instance=ExtResource("13_l2agt")]
+transform = Transform3D(1.64, 0, 0, 0, 1.64, 0, 0, 0, 1.64, 194.11916, 0.04261613, 49.635254)
 
 [node name="GreenKey" parent="." unique_id=803119088 instance=ExtResource("6_5o06j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.699133, -4.7683716e-07, 0.91917133)
@@ -1739,7 +1769,7 @@ transform = Transform3D(-1.312118, -1.5094192, 6.597881e-08, 0, -8.742278e-08, -
 [node name="book_blue_07" parent="BookPile12" unique_id=323572851 instance=ExtResource("16_qcr6t")]
 transform = Transform3D(1.8126155, -0.84523654, 3.6946464e-08, 0, -8.742278e-08, -2, 0.84523654, 1.8126155, -7.923194e-08, 0, 0, 0)
 
-[node name="Item" parent="." unique_id=2030181832 instance=ExtResource("6_5o06j")]
+[node name="RedKey" parent="." unique_id=2030181832 instance=ExtResource("6_5o06j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 174.3954, 1.9073486e-06, 118.51014)
 data = ExtResource("18_mfdcn")
 
@@ -1785,9 +1815,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 15)
 [node name="fence16" parent="." unique_id=123900953 instance=ExtResource("21_42dno")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 9)
 
+[node name="BlueKey" parent="." unique_id=86317835 instance=ExtResource("6_5o06j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.939445, 0, 18.529863)
+data = ExtResource("24_jen5r")
+
+[node name="Door" parent="." unique_id=1269018806 instance=ExtResource("4_x3ulg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 251.32274, 0.06261575, -3.8112879)
+end_door = true
+
 [connection signal="body_entered" from="Triggers/MoveRoom" to="." method="_on_move_room_body_entered"]
 [connection signal="body_entered" from="Triggers/ShiftHouse1" to="." method="_on_shift_house_1_body_entered"]
 [connection signal="body_entered" from="Triggers/ShiftHouse2" to="." method="_on_shift_house_2_body_entered"]
+[connection signal="body_entered" from="Triggers/HallwayShift" to="." method="_on_hallway_shift_body_entered"]
+[connection signal="thing_hit" from="Markers/Thing" to="." method="_on_thing_thing_hit"]
 [connection signal="startgame" from="StartMenu" to="." method="game_started" flags=6]
+[connection signal="end" from="Door" to="." method="_on_door_end"]
 
 [editable path="StartMenu"]

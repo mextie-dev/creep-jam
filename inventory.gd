@@ -36,3 +36,8 @@ func check_space() -> bool:
 	if items.size() == 4:
 		return false
 	else: return true
+
+func check_full() -> bool:
+	if items.size() > 3:
+		return true
+	else: return false

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://brfxlsi0omdak"]
+
+[ext_resource type="Texture2D" uid="uid://clnw8keaknn7g" path="res://assets/blue_key.png" id="1_543mr"]
+[ext_resource type="Script" uid="uid://cmm3brqpn8sp2" path="res://items/item_data.gd" id="1_rk1l6"]
+
+[resource]
+script = ExtResource("1_rk1l6")
+item_icon = ExtResource("1_543mr")
+item_name = "Blue Key"
+metadata/_custom_type_script = "uid://cmm3brqpn8sp2"

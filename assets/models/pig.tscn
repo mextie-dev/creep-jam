@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://du7xnsamds1d2"]
+
+[ext_resource type="Script" uid="uid://cfvhvxamg451l" path="res://assets/models/pig.gd" id="1_8gfwt"]
+[ext_resource type="Texture2D" uid="uid://cqa2ubol2a7td" path="res://assets/pig.png" id="1_ds48l"]
+[ext_resource type="AudioStream" uid="uid://iidtujxwk2go" path="res://sounds/oink.wav" id="3_rk7ql"]
+
+[node name="Pig" type="Node3D" unique_id=166436854]
+script = ExtResource("1_8gfwt")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=311998451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26902217, 0)
+billboard = 2
+texture = ExtResource("1_ds48l")
+
+[node name="OinkTimer" type="Timer" parent="." unique_id=1124942745]
+wait_time = 2.0
+autostart = true
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1708488773]
+stream = ExtResource("3_rk7ql")
+max_distance = 10.0
+max_polyphony = 10
+
+[connection signal="timeout" from="OinkTimer" to="." method="_on_oink_timer_timeout"]

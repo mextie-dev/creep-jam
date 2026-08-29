@@ -59,6 +59,7 @@ func _input(event):
 			#head.rotation_degrees.x = clamp(head.rotation_degrees.x, -90, 90)
 	
 	if Input.is_action_just_pressed("inventory"):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		pause_menu.show()
 		
 		if in_inventory:
